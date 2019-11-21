@@ -5,6 +5,7 @@ import { Provider } from 'react-redux';
 import store from './redux/store';
 import { Router, Route } from "react-router-dom";
 function App() {
+  document.title = "Good App Name"
 
   return (
     <Provider store={store}>
