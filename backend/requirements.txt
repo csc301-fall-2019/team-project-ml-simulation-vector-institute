@@ -2,7 +2,7 @@ itsdangerous==0.24
 Jinja2==2.10
 MarkupSafe==1.0
 uWSGI==2.0.17.1
-Werkzeug==0.14.1
+Werkzeug==0.15.3
 flask==1.0.2
 pytest
 pytest-cov
