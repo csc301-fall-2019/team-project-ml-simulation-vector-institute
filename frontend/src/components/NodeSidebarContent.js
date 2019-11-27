@@ -4,26 +4,50 @@ import { connect } from 'react-redux';
 import { editNodeProperties, deleteNode } from '../redux/actions'
 import Queue from './Queue';
 
+const stationTypes = ["reception", "triage", "doctor", "x-ray"];
+
 export class NodeSidebarContent extends React.Component {
     constructor(props) {
         super(props)
-        this.state = {node:null, numNodes:null}
+        this.state = {node:null, numNodes:null, showOther: false, tempText: ''}
         this.state.node = this.props.node 
         // console.log("NODESIDEBAR")
         // console.log(this.props.node)
         this.handleInputChange = this.handleInputChange.bind(this)
+        this.handleStationDropdownChange = this.handleStationDropdownChange.bind(this)
+        this.handleTextInputChange = this.handleTextInputChange.bind(this)
     }
 
     handleInputChange(event) {
         const name = event.target.name
         const value = name !== "distributionParameters" ? event.target.value : event.target.value.split(",")
         // user enters csvs for distribution parameters box. e.g. 5,3,6
-
         
         let new_node = Object.assign({}, this.state.node, {[name]: value})
         this.setState({
             node: new_node
         })
+    }
+
+    handleStationDropdownChange(event) {
+        const value = event.target.value;
+        let showOther = false;
+
+        // If the new value is not one of the default station types,
+        // then show textfield
+        if (!stationTypes.includes(value)) {
+            showOther = true;
+        }
+
+        let new_node = Object.assign({}, this.state.node, {elementType: value});
+        this.setState({
+            node: new_node,
+            showOther: showOther
+        });
+    }
+
+    handleTextInputChange(event) {
+        this.setState({ tempText: event.target.value });
     }
 
     componentWillReceiveProps({node, numNodes}){  // TODO: not use this function
@@ -62,10 +86,27 @@ export class NodeSidebarContent extends React.Component {
                 
                 <div className="input-container"> {/* could make this a dropdown. */ }
                     <label>Station Type</label><br/>
-                    <input 
-                        type="text"
-                        name="elementType"
-                        value={this.state.node.elementType} onChange={this.handleInputChange}></input>
+                    <select name="elementType"
+                            value={stationTypes.includes(this.state.node.elementType) ? 
+                                this.state.node.elementType : "other"}
+                            onChange={this.handleStationDropdownChange}>
+                        <option value="reception">Reception</option>
+                        <option value="triage">Triage</option>
+                        <option value="doctor">Doctor</option>
+                        <option value="x-ray">X-ray</option>
+                        <option value="other">Other</option>
+                    </select>
+                    {
+                        this.state.showOther ?
+                            <input 
+                                type="text"
+                                name="elementType"
+                                value={this.state.tempText}
+                                onChange={this.handleTextInputChange}
+                                onBlur={this.handleStationDropdownChange}>
+                            </input>
+                        : null
+                    }
                 </div>
                 
                 <div className="input-container">
