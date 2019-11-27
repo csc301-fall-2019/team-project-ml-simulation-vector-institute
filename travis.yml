@@ -13,9 +13,9 @@ node_js:
   - "stable"
 cache:
   directories:
-    - node_modules
+    - /frontend/node_modules
 script:
   - npm test
   - npm run build
 on:
-  branch: master
+  branch: frontend-travis
