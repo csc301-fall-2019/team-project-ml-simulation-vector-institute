@@ -13,13 +13,13 @@ const initialState = {
     nodeCount: 5, // max ID of any node
     nodes: [
         new ProcessNode(0, "reception", "fixed", [5], 1,
-            "priority queue", "", [1, 2, 3], []),
+            "priority queue", "", [1], [], "acuity"),
         new ProcessNode(1, "triage", "fixed", [3], 2,
-            "priority queue", "", [3], []),
+            "priority queue", "", [2, 3], [], "acuity"),
         new ProcessNode(2, "doctor", "fixed", [10], 3,
-            "priority queue", "", [], []),
+            "priority queue", "", [3], [], "acuity"),
         new ProcessNode(3, "x-ray", "binomial", [1, 1], 2,
-            "priority queue", "", [], [])
+            "priority queue", "", [], [], "acuity")
         // {
         //     "id": 0,
         //     "elementType": "reception",
@@ -238,6 +238,9 @@ const movePatient = (nodes, patient, currNode, newNode, patientAcuity) => {
                 console.log("added -------------");
                 console.log("patient id", patient, "pAcuity", patientAcuity, "currentnode", currNode, "nextnode",node.id)
                 newCurNode.patients.push(new Patient(patient, patientAcuity))
+            }
+            if (newNode === "end" && patient == node.id){
+                newCurNode.patients = node.patients.filter((currPatient) => currPatient.id != patient );
             }
             return newCurNode
 
