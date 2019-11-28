@@ -28,6 +28,7 @@ export class NodeSidebarContent extends React.Component {
         this.addNewNodeRule = this.addNewNodeRule.bind(this);
         this.addNewResourceRule = this.addNewResourceRule.bind(this);
         this.handleColumnNameChange = this.handleColumnNameChange.bind(this);
+        this.removeRule = this.removeRule.bind(this);
     }
 
     handleInputChange(event) {
@@ -55,6 +56,24 @@ export class NodeSidebarContent extends React.Component {
         this.setState({ tempText: event.target.value });
     }
 
+    addNewNodeRule() {
+        const rules = [...this.state.node.nodeRules];
+        rules.push({ "ruleType": "", "columnName": "" });
+        let new_node = Object.assign({}, this.state.node, {nodeRules: rules});
+        this.setState({
+            node: new_node
+        });
+    }
+
+    addNewResourceRule() {
+        const rules = [...this.state.node.resourceRules];
+        rules.push({ "ruleType": "" });
+        let new_node = Object.assign({}, this.state.node, {resourceRules: rules});
+        this.setState({
+            node: new_node
+        });
+    }
+
     handleRuleTypeChange(event, i) {
         const name = event.target.name;
         const value = event.target.value;
@@ -80,19 +99,11 @@ export class NodeSidebarContent extends React.Component {
         });
     }
 
-    addNewNodeRule() {
-        const rules = [...this.state.node.nodeRules];
-        rules.push({ "ruleType": "", "columnName": "" });
-        let new_node = Object.assign({}, this.state.node, {nodeRules: rules});
-        this.setState({
-            node: new_node
-        });
-    }
+    removeRule(name, i) {
+        const rules = [...this.state.node[name]];
+        rules.splice(i, 1);
+        let new_node = {...this.state.node, [name]: rules};
 
-    addNewResourceRule() {
-        const rules = [...this.state.node.resourceRules];
-        rules.push({ "ruleType": "" });
-        let new_node = Object.assign({}, this.state.node, {resourceRules: rules});
         this.setState({
             node: new_node
         });
@@ -135,6 +146,7 @@ export class NodeSidebarContent extends React.Component {
                 columnName={rule.columnName}
                 onDropdownChange={(e) => this.handleRuleTypeChange(e, i)}
                 onInputChange={(e) => this.handleColumnNameChange(e, i)}
+                removeRule={() => this.removeRule("nodeRules", i)}
             />
         );
 
@@ -143,6 +155,7 @@ export class NodeSidebarContent extends React.Component {
                 key={i}
                 ruleType={rule.ruleType}
                 onDropdownChange={(e) => this.handleRuleTypeChange(e, i)}
+                removeRule={() => this.removeRule("resourceRules", i)}
             />
         );
 
