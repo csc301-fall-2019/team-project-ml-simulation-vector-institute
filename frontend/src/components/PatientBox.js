@@ -21,23 +21,12 @@ const PatientBox = ({ patient }) => {
             data-tip={`Id: ${patient.id} <br> Accuity: ${patient.accuity}`}
             style={{background: getBackgroundColor(patient.accuity)}} 
             className="Patient">
+                {patient.id}
         </div>
         <ReactTooltip
             multiline
             effect="solid"
-            className="tooltip"
-            overridePosition={ ({ left, top },
-                                currentEvent, currentTarget, node) => {
-                const d = document.documentElement;
-
-                left = Math.min(d.clientWidth - node.clientWidth, left);
-                top = Math.min(d.clientHeight - node.clientHeight, top);
-
-                left = Math.max(0, left);
-                top = Math.max(0, top);
-
-                return { top, left }
-            } } />
+            className="tooltip" />
     </React.Fragment>
 };
 

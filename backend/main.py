@@ -26,6 +26,26 @@ def home():
     return "hello world!"
 
 
+@app.route('/formatstats', methods=['POST'])
+def format_stats():
+    req_data = request.json
+    out = []
+
+#     for key in req_data["patient"]:
+#         cur_patient = {}
+#         for subkey in key:
+#             for time in subkey:
+#                 cur_patient[f"{subkey} {time} {key}"] = key[subkey][time]
+
+
+
+# [
+#   { firstname: "Ahmed", lastname: "Tomi", email: "ah@smthing.co.com" },
+#   { firstname: "Raed", lastname: "Labes", email: "rl@smthing.co.com" },
+#   { firstname: "Yezzi", lastname: "Min l3b", email: "ymin@cocococo.com" }
+# ];
+    return send_json_response("ye")
+
 @app.route('/start', methods=['POST'])
 def start_simulation():
     app.logger.info("starting simulation")
@@ -58,7 +78,7 @@ def store_csv():
     return send_json_response({"response": "uploaded csv to " + os.path.join('/app/', secure_filename('test.csv'))})
 
 """
-Returns a json response.
+Returns a json response. 
 """
 def send_json_response(message: dict):
     resp = jsonify(message)

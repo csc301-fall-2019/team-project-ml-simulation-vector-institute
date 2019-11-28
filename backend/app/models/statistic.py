@@ -1,3 +1,4 @@
+
 import numpy as np
 
 """
@@ -19,9 +20,9 @@ class Statistic:
 
     """
     Return current statistics
-    
+
     Format:
-    
+
     hospital: Hospital statistics: Average total journey time, average total wait time, average ratio of wait time to journey
     patient: process: For each patient, the total time spent at each process
     patient: wait: For each patient, the total wait time at each process
@@ -29,15 +30,18 @@ class Statistic:
     doctor: length: For each doctor, the length of the patient doctor interaction of each patient (is a list since there
     can be more than one PD interaction
     """
+
     def calculate_stats(self):
         hospital_stats = self._calculate_hospital_avgs()
-        res = {"stats": "true", "hospital": hospital_stats, "patient": {"process": self.p_process_times, "wait": self.p_wait_times},
-               "doctor": {"seen": self.d_seen, "length": self.d_length}}
+        res = {"stats": "true", "hospital": hospital_stats,
+               "patients": {"process": self.p_process_times, "wait": self.p_wait_times},
+               "doctors": {"seen": self.d_seen, "length": self.d_length}}
         return res
 
     """
     Adds the time taken for a single patient in a specific process including wait time.
     """
+
     def add_process_time(self, p_id, process, time):
         p_id = "Patient_" + str(p_id)
         if p_id not in self.p_process_times:
@@ -47,6 +51,7 @@ class Statistic:
     """
     Adds the wait time for a patient in a specific process
     """
+
     def add_wait_time(self, p_id, process, time):
         p_id = "Patient_" + str(p_id)
         if p_id not in self.p_wait_times:
@@ -56,6 +61,7 @@ class Statistic:
     """
     Increments the number of patients seen for a specific doctor
     """
+
     def increment_doc_seen(self, d_id):
         d_id = "Doctor_" + str(d_id)
         if d_id not in self.d_seen:
@@ -66,6 +72,7 @@ class Statistic:
     Adds the patient doctor interaction time for a specific patient and 
     specific doctor
     """
+
     def add_doc_patient_time(self, d_id, p_id, time):
         d_id = "Doctor_" + str(d_id)
         p_id = "Patient_" + str(p_id)
@@ -77,9 +84,10 @@ class Statistic:
 
     """
     Private helper to calculate hospital statistics
-    
+
     Calculates average journey length, wait time, and ratio of wait time to journey length
     """
+
     def _calculate_hospital_avgs(self):
         # total journey times
         journey_lengths = []
@@ -96,10 +104,8 @@ class Statistic:
 
             journey_lengths.append(total_time)
             wait_times.append(wait_time)
-            r = wait_time/total_time if total_time != 0 else 0
+            r = wait_time / total_time if total_time != 0 else 0
             ratio.append(r)
 
         # TODO Summary stats for utilization ratio of hospital resources (e.g. CT scan)
         return {"journey": np.mean(journey_lengths), "wait": np.mean(wait_times), "ratio": np.mean(ratio)}
-
-

@@ -5,6 +5,7 @@ from .resource import Resource
 from .event import Event
 from .global_time import GlobalTime
 from .global_heap import GlobalHeap
+from .rules.rule_verifier import RuleVerifier
 from .global_events import GlobalEvents
 import copy
 import heapq
@@ -24,7 +25,7 @@ class Node:
                  process_name=None, distribution_name=None,
                  distribution_parameters=None, output_process_ids=None, rules=[], priority_type=""):
 
-        self.id = id
+        self.id = int(id)
         # create the queue type, prior func and the queue itself
         self.queue_type = queue_type
 
@@ -39,7 +40,7 @@ class Node:
         self.queue = self._set_queue()
 
         # create num actors and resource dict based on num actors
-        self.num_actors = num_actors
+        self.num_actors = int(num_actors)
         self.resource_dict = self._create_resource_dict()
 
         self.process_name = process_name
@@ -48,7 +49,7 @@ class Node:
         self.output_process_ids = output_process_ids
 
         Node.node_dict[self.id] = self
-        self.rules = rules[:]
+        self.node_rules = rules
 
     def set_id(self, id):
         self.id = id
@@ -63,11 +64,11 @@ class Node:
     def set_output_process_ids(self, output_process_ids):
         self.output_processes_ids = output_process_ids
     
-    def set_rules(self,rules):
-        self.rules = rules
+    def set_node_rules(self,rules):
+        self.node_rules = rules
 
-    def get_rules(self, rules):
-        return self.rules
+    def get_node_rules(self):
+        return self.node_rules
 
     def get_id(self):
         return self.id
@@ -100,6 +101,9 @@ class Node:
 
     def get_priority_type(self):
         return self.priority_type
+
+    def get_list_of_resources(self):
+        return list(self.resource_dict.values())
 
     def _set_queue(self):
         # TODO Deal with Priority Queues
@@ -138,16 +142,7 @@ class Node:
             new_resource = Resource(id=i)
             resource_dict[i] = new_resource
         return resource_dict
-    '''check if the patient passes all of the rules in order to see whether
-    patient is eligible to visit'''
-    def pass_node_rules(self, patient):
-        passes_rule = True
-        counter = 0
-        while passes_rule and counter < len(self.rules):
-            rule = self.rules[counter]
-            passes_rule = rule.check(patient)
-            counter += 1
-        return passes_rule
+
 
     '''
     Occurs whenever the minimum element from the heap is extracted, which
@@ -162,6 +157,7 @@ class Node:
         patient = resource.clear_patient()
         app.logger.info("patient {} finished {}(id:{}), resource {}".format(patient.get_id(),\
             self.get_process_name(), self.get_id(), resource.get_id()))
+        self.add_patient_leave_resource_event(patient, old_id)
 
         # TODO see if we need to do this in random order to avoid bias, and create a multi-threaded simulation
         #  Might have to, b/c we don't want to bias which spot patient will take. In that case we will need to make
@@ -178,9 +174,9 @@ class Node:
         # send the patient to all of the queues that they need
         # to be put in (outgoing processes from
         # parent_process)
+
         for process_id in self.output_process_ids:
             Node.node_dict[process_id].put_patient_in_node(patient, old_id)
-
         # call fill_spot on this subprocess because now we have an empty spot there and want to fill it with another
         # patient
         self.fill_spot_for_resource(resource)
@@ -196,7 +192,7 @@ class Node:
         # first check if it passes all of the rules for the patient
         # if it does, check if you can directly insert him into a resource
         # if you can't, insert him into a queue
-        if self.pass_node_rules(patient):
+        if RuleVerifier.pass_rules(patient, self.get_node_rules()):
             if not self.fill_spot(patient):
                 self.put_inside_queue(patient, prev_node_id)
 
@@ -243,19 +239,23 @@ class Node:
         for patient in iterator:
             if patient.get_available():
                 if subprocess.is_available():
-                    if subprocess.pass_rule(patient):
+                    if RuleVerifier.pass_rules(patient,subprocess.get_resource_rules()):
                         self.queue.remove(patient)
 
                         # once removed from queue, update patient record
                         patient_record = patient.get_patient_record()
                         patient_record.remove_process_from_queue(self.id)
-                        # record event of patient joining resource
-                        self.add_patient_join_resource_event(patient, subprocess)
                         self.insert_patient_to_resource_and_heap(
                             patient, subprocess)
                         return True
 
         return False
+
+    def add_patient_leave_resource_event(self, patient, old_id):
+        leave_resource = Event(self.get_id(), 'N/A', patient.get_id(), GlobalTime.time)
+        leave_resource.set_in_queue(False)
+        leave_resource.set_finished()
+        GlobalEvents.event_changes.append(leave_resource)
 
     def add_patient_join_resource_event(self, patient, resource):
         leave_queue = Event(self.get_id(), resource.get_id(),
@@ -270,12 +270,8 @@ class Node:
         join_queue = Event(old_id, 'N/A', patient.get_id(), GlobalTime.time)
         patient_record = patient.patient_record
         # get all queues patient was added to
-        next_nodes = list(
-            patient_record.get_queues_since_last_finished_process())  # create new list to prevent mutating it
-        # get resource patient is in (if any)
-        if patient_record.get_curr_process_id() is not None:
-            next_nodes.append(patient_record.get_curr_process_id())
-        join_queue.set_moved_to(next_nodes)
+
+        join_queue.set_moved_to([self.id])
         if patient_record.get_curr_process_id is not None:
             GlobalEvents.event_changes.append(join_queue)
     '''
@@ -307,7 +303,7 @@ class Node:
             # 4. Add the element on the heap
             for resource in self.resource_dict.values():
                 if resource.is_available():
-                    if resource.pass_rule(patient):
+                    if RuleVerifier.pass_rules(patient,resource.get_resource_rules()):
                         # if the patient is in the queue where you're trying to fill a spot, then remove him from the queue
                         # as you're visiting now. This makes sense because if he's inserted in the resource, you can
                         # consider that as him finishing the queue.
@@ -318,7 +314,6 @@ class Node:
                             patient_record = patient.get_patient_record()
                             patient_record.remove_process_from_queue(self.id)
                         # record event of patient joining resource
-                        self.add_patient_join_resource_event(patient, resource)
                         self.insert_patient_to_resource_and_heap(
                             patient, resource)
                         return True
@@ -331,6 +326,9 @@ class Node:
 
         finish_time, duration = self.generate_finish_time()
         resource.insert_patient(patient, self.id, finish_time, duration)
+        # record event of patient joining resource
+        self.add_patient_join_resource_event(patient, resource)
+
         # now add the event to the heap
         self.add_to_heap(resource.get_id())
 
