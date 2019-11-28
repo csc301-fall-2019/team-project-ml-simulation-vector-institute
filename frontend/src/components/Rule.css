@@ -1,0 +1,20 @@
+.Rule {
+    display: flex;
+    /* align-items: center; */
+    margin: 0;
+}
+
+.Rule * {
+    margin-top: 0 !important;
+}
+
+.Rule input {
+    margin-left:10px;
+}
+
+.Rule .RuleIcon {
+    min-height: 20px;
+    min-width: 20px;
+    margin-left: 10px;
+    margin-top: 7px !important;
+}

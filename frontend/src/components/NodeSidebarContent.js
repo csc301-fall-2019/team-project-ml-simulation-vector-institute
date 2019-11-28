@@ -3,55 +3,99 @@ import './NodeSidebarContent.css';
 import { connect } from 'react-redux';
 import { editNodeProperties, deleteNode } from '../redux/actions'
 import Queue from './Queue';
+import NodeRule from './NodeRule';
+import ResourceRule from './ResourceRule';
+import {ReactComponent as AddIcon} from '../add.svg';
+import ResourceQueue from './ResourceQueue';
 
 const stationTypes = ["reception", "triage", "doctor", "x-ray"];
 
 export class NodeSidebarContent extends React.Component {
     constructor(props) {
-        super(props)
-        this.state = {node:null, numNodes:null, showOther: false, tempText: ''}
-        this.state.node = this.props.node 
+        super(props);
+        this.state = {
+            node:null,
+            numNodes:null,
+            showOther: false,
+            tempText: '',
+        };
+        this.state.node = this.props.node;
         // console.log("NODESIDEBAR")
         // console.log(this.props.node)
-        this.handleInputChange = this.handleInputChange.bind(this)
-        this.handleStationDropdownChange = this.handleStationDropdownChange.bind(this)
-        this.handleTextInputChange = this.handleTextInputChange.bind(this)
+        this.handleInputChange = this.handleInputChange.bind(this);
+        this.handleRuleChange = this.handleRuleTypeChange.bind(this);
+        this.handleTextInputChange = this.handleTextInputChange.bind(this);
+        this.addNewNodeRule = this.addNewNodeRule.bind(this);
+        this.addNewResourceRule = this.addNewResourceRule.bind(this);
+        this.handleColumnNameChange = this.handleColumnNameChange.bind(this);
     }
 
     handleInputChange(event) {
-        const name = event.target.name
-        const value = name !== "distributionParameters" ? event.target.value : event.target.value.split(",")
+        const name = event.target.name;
+        const value = name !== "distributionParameters" ? 
+            event.target.value : event.target.value.split(",");
         // user enters csvs for distribution parameters box. e.g. 5,3,6
         
-        let new_node = Object.assign({}, this.state.node, {[name]: value})
+        let new_node = Object.assign({}, this.state.node, {[name]: value});
         if(new_node.queueType != "priority queue"){
-            new_node.priorityFunction = ""
-            new_node.priorityType = ""
+            new_node.priorityFunction = "";
+            new_node.priorityType = "";
+        }
+
+        // Reset the text inside the "other" field
+        if (name === "elementType" && value === "other") {
+            this.setState({ tempText: "" });
         }
         this.setState({
             node: new_node
-        })
-    }
-
-    handleStationDropdownChange(event) {
-        const value = event.target.value;
-        let showOther = false;
-
-        // If the new value is not one of the default station types,
-        // then show textfield
-        if (!stationTypes.includes(value)) {
-            showOther = true;
-        }
-
-        let new_node = Object.assign({}, this.state.node, {elementType: value});
-        this.setState({
-            node: new_node,
-            showOther: showOther
         });
     }
 
     handleTextInputChange(event) {
         this.setState({ tempText: event.target.value });
+    }
+
+    handleRuleTypeChange(event, i) {
+        const name = event.target.name;
+        const value = event.target.value;
+
+        const rules = [...this.state.node[name]];
+        rules[i] = {...rules[i], ruleType: value};
+        let new_node = {...this.state.node, [name]: rules};
+
+        this.setState({
+            node: new_node
+        });
+    }
+
+    handleColumnNameChange(event, i) {
+        const value = event.target.value;
+
+        const rules = [...this.state.node.nodeRules];
+        rules[i] = {...rules[i], columnName: value};
+        let new_node = {...this.state.node, nodeRules: rules};
+
+        this.setState({
+            node: new_node
+        });
+    }
+
+    addNewNodeRule() {
+        const rules = [...this.state.node.nodeRules];
+        rules.push({ "ruleType": "", "columnName": "" });
+        let new_node = Object.assign({}, this.state.node, {nodeRules: rules});
+        this.setState({
+            node: new_node
+        });
+    }
+
+    addNewResourceRule() {
+        const rules = [...this.state.node.resourceRules];
+        rules.push({ "ruleType": "" });
+        let new_node = Object.assign({}, this.state.node, {resourceRules: rules});
+        this.setState({
+            node: new_node
+        });
     }
 
     componentWillReceiveProps({node, numNodes}){  // TODO: not use this function
@@ -82,9 +126,26 @@ export class NodeSidebarContent extends React.Component {
 
 
     render() {
+        console.log(this.state);
 
-    	// console.log("node queue type")
-    	// console.log(this.state.node.queueType)
+        const NodeRules = this.state.node.nodeRules.map((rule, i) =>
+            <NodeRule
+                key={i}
+                ruleType={rule.ruleType}
+                columnName={rule.columnName}
+                onDropdownChange={(e) => this.handleRuleTypeChange(e, i)}
+                onInputChange={(e) => this.handleColumnNameChange(e, i)}
+            />
+        );
+
+        const ResourceRules = this.state.node.resourceRules.map((rule, i) =>
+            <ResourceRule
+                key={i}
+                ruleType={rule.ruleType}
+                onDropdownChange={(e) => this.handleRuleTypeChange(e, i)}
+            />
+        );
+
         return (
             <div className="NodeSidebarContent">                
                 
@@ -93,23 +154,22 @@ export class NodeSidebarContent extends React.Component {
                     <select name="elementType"
                             value={stationTypes.includes(this.state.node.elementType) ? 
                                 this.state.node.elementType : "other"}
-                            onChange={this.handleStationDropdownChange}>
+                            onChange={this.handleInputChange}>
                         <option value="reception">Reception</option>
                         <option value="triage">Triage</option>
                         <option value="doctor">Doctor</option>
                         <option value="x-ray">X-ray</option>
                         <option value="other">Other</option>
                     </select>
-                    {
-                        this.state.showOther ?
-                            <input 
-                                type="text"
-                                name="elementType"
-                                value={this.state.tempText}
-                                onChange={this.handleTextInputChange}
-                                onBlur={this.handleStationDropdownChange}>
-                            </input>
-                        : null
+                    {!stationTypes.includes(this.state.node.elementType) &&
+                        <input 
+                            type="text"
+                            name="elementType"
+                            placeholder="Station Type"
+                            value={this.state.tempText}
+                            onChange={this.handleTextInputChange}
+                            onBlur={this.handleInputChange}>
+                        </input>
                     }
                 </div>
                 
@@ -196,7 +256,7 @@ export class NodeSidebarContent extends React.Component {
                         <option value="custom">Define Your Own</option>
                     </select>
                     {this.state.node.priorityType == 'custom' &&
-	                    <div>
+	                    <div> 
 	                    <label>Priority Function</label><br/><br/>
                         <div style={{display: "inline-block"}}>def <div style={{color: '#F2870C', display: "inline-block"}}> _calculate_priority_value(patient):</div><br/></div>
                         <div style={{color: 'green', marginLeft: '20px'}}>
@@ -226,6 +286,25 @@ export class NodeSidebarContent extends React.Component {
                  }
                 </div>
             	}
+                <div className="input-container">
+                    <label>Currently being proccessed by actor</label><br/>
+                    <ResourceQueue patients={this.state.node.processing} />
+                </div>
+                <div className="input-container">
+                    <div className="add-remove-container">
+                        <label>Node Rules</label><br/>
+                        <AddIcon className="RuleIcon" onClick={this.addNewNodeRule} />
+                    </div>
+                    {NodeRules}
+                </div>
+
+                <div className="input-container">
+                    <div className="add-remove-container">
+                        <label>Resource Rules</label><br/>
+                        <AddIcon className="RuleIcon" onClick={this.addNewResourceRule} />
+                    </div>
+                    {ResourceRules}
+                </div>
 
                 <div className="input-container">
                     <label>Current Queue</label><br/>
