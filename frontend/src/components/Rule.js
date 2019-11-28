@@ -3,7 +3,7 @@ import './Rule.css';
 import {ReactComponent as RemoveIcon} from '../remove.svg';
 
 const Rule = ({ children, name, ruleType, columnName, onDropdownChange,
-    onInputChange }) => <div className="Rule">
+    onInputChange, removeRule }) => <div className="Rule">
         <select name={name}
                 value={ruleType || "type"}
                 onChange={onDropdownChange}>
@@ -19,7 +19,9 @@ const Rule = ({ children, name, ruleType, columnName, onDropdownChange,
                 onChange={onInputChange}
             ></input>
         }
-        <RemoveIcon className="RuleIcon" />
+        <div className="RuleIconContainer">
+            <RemoveIcon className="RuleIcon" onClick={removeRule} />
+        </div>
     </div>;
 
 export default Rule;
