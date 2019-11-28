@@ -108,8 +108,6 @@
 }
 
 .RuleIcon {
-    min-height: 20px;
-    min-width: 20px;
     cursor: pointer;
     transition: 0.4s;
 }

@@ -4,19 +4,19 @@ import PatientBox from './PatientBox';
 import Patient from '../models/Patient';
 
 const Queue = ({ patients }) => {
-    patients.sort((patient1, patient2) =>
+    if (patients.length > 1){
+        patients.sort((patient1, patient2) =>
         patient1.accuity - patient2.accuity);
+    }
     const PatientBoxes = patients.map((patient, i) =>
         <PatientBox key={i} patient={patient} />
     );
 
-    return (
-        <div className="QueueContainer">
+    return <div className="QueueContainer">
             <div className="Queue">
                 {PatientBoxes}
             </div>
-        </div>
-    )
+        </div>;
 };
 
 export default Queue;

@@ -6,7 +6,7 @@ import Queue from './Queue';
 import NodeRule from './NodeRule';
 import ResourceRule from './ResourceRule';
 import {ReactComponent as AddIcon} from '../add.svg';
-
+import ResourceQueue from './ResourceQueue';
 
 const stationTypes = ["reception", "triage", "doctor", "x-ray"];
 
@@ -286,7 +286,10 @@ export class NodeSidebarContent extends React.Component {
                  }
                 </div>
             	}
-
+                <div className="input-container">
+                    <label>Currently being proccessed by actor</label><br/>
+                    <ResourceQueue patients={this.state.node.processing} />
+                </div>
                 <div className="input-container">
                     <div className="add-remove-container">
                         <label>Node Rules</label><br/>
