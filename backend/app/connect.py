@@ -14,7 +14,7 @@ import logging
 @asyncio.coroutine
 def exit():
     loop = asyncio.get_event_loop()
-    app.logger.info("Stop")
+    # app.logger.info("Stop")
     loop.stop()
 
 
@@ -49,7 +49,7 @@ class WebsocketServer:
 
     def close(self):
         self.server.close()
-        app.logger.info("closing sockets")
+        # app.logger.info("closing sockets")
         asyncio.get_event_loop().run_until_complete(self.server.wait_closed())
         asyncio.get_event_loop().stop()
         asyncio.get_event_loop().close()
@@ -65,7 +65,7 @@ class WebsocketServer:
                 set_pdata.add(key)
         processes = list(set_pdata)
         patient_headers = ["Patient ID"]
-        app.logger.info(stats)
+        # app.logger.info(stats)
         for process in processes:
             patient_headers.append(process + "_process_time")
             patient_headers.append(process + "_wait_time")

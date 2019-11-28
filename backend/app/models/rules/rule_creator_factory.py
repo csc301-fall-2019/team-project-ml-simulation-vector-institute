@@ -19,7 +19,7 @@ class NodeRuleCreator(RuleCreatorFactory):
 
         for node_rule in node_rules:
             if node_rule["ruleType"] == "frequency":
-                frequency = [node_rule["columnName"], node_id]
+                frequency = FrequencyRule(node_rule["columnName"], node_id)
                 created_rules.append(frequency)
 
             elif node_rule["ruleType"] == "prediction":
@@ -28,7 +28,7 @@ class NodeRuleCreator(RuleCreatorFactory):
                     if "predicted_children" in other_node and node_id in other_node["predicted_children"]:
                         parent_ids.append(other_node["id"])
 
-                prediction = [node_rule["columnName"], node_id, parent_ids]
+                prediction = PredictionRule(node_rule["columnName"], node_id, parent_ids)
                 created_rules.append(prediction)
 
         return created_rules

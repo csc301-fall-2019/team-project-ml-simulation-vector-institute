@@ -63,6 +63,7 @@ def create_queues():
 
         if "nodeRules" in node:
             node_rules = rule_creator.create_rules(type="node", node_rules= node["nodeRules"], node_id=node["id"], canvas=canvas)
+            app.logger.info("XXXXXXXXXXXXXXXXXXXXXXXXx\n" + str(node_rules))
         else:
             node_rules = []
 
@@ -139,7 +140,7 @@ def send_e():
             pass
 
         elif event_changes[0].get_finished() is True:
-            app.logger.info("Patient: " + str(all_patients[event_changes[0].get_patient_id()].get_id()) + " exited")
+            # app.logger.info("Patient: " + str(all_patients[event_changes[0].get_patient_id()].get_id()) + " exited")
                 # if cur node and next node are same and inqueue is true don't set,
                 # log it as an err 
             event_dict = {

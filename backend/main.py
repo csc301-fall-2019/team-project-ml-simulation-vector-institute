@@ -48,7 +48,7 @@ def format_stats():
 
 @app.route('/start', methods=['POST'])
 def start_simulation():
-    app.logger.info("starting simulation")
+    # app.logger.info("starting simulation")
     req_data = request.json 
     if req_data:  
         canvas = req_data['nodes'] 
