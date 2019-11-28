@@ -31,7 +31,7 @@ class NodeRuleCreator(RuleCreatorFactory):
                 prediction = [node_rule["columnName"], node_id, parent_ids]
                 created_rules.append(prediction)
 
-            return created_rules
+        return created_rules
 
 
 class ResourceRuleCreator(RuleCreatorFactory):

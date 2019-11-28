@@ -63,6 +63,8 @@ def create_queues():
 
         if "nodeRules" in node:
             node_rules = rule_creator.create_rules(type="node", node_rules= node["nodeRules"], node_id=node["id"], canvas=canvas)
+        else:
+            node_rules = []
 
         # create node
         nodes_list[node["id"]] = Node(node["id"], node["queueType"], node["priorityFunction"], node["numberOfActors"],
@@ -79,6 +81,9 @@ def create_queues():
             for resource in list_of_resources:
                 resource_rules = rule_creator.create_rules(type= "resource", resource_rules= node["resourceRules"], node_id= node["id"], resource= resource)
                 resource.set_resource_rules(resource_rules)
+        else:
+            for resource in list_of_resources:
+                resource.set_resource_rules([])
 
         # TODO: why do we need this conditional. Can't we just add it outside of the for loop?
         # create patient_loader node when reception is found
