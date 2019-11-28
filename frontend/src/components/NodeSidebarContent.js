@@ -288,7 +288,7 @@ export class NodeSidebarContent extends React.Component {
             	}
 
                 <div className="input-container">
-                    <div className="rule-container">
+                    <div className="add-remove-container">
                         <label>Node Rules</label><br/>
                         <PlusIcon className="PlusIcon" onClick={this.addNewNodeRule} />
                     </div>
@@ -296,7 +296,7 @@ export class NodeSidebarContent extends React.Component {
                 </div>
 
                 <div className="input-container">
-                    <div className="rule-container">
+                    <div className="add-remove-container">
                         <label>Resource Rules</label><br/>
                         <PlusIcon className="PlusIcon" onClick={this.addNewResourceRule} />
                     </div>

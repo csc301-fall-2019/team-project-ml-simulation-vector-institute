@@ -101,11 +101,17 @@
     outline: 0;
 }
 
-.rule-container {
+.add-remove-container {
     display: flex;
     justify-content: space-between;
+    margin-bottom: 24px;
 }
 
 .PlusIcon{
     cursor: pointer;
+    transition: 0.4s;
+}
+
+.PlusIcon:hover {
+    fill: rgb(106, 106, 106);
 }

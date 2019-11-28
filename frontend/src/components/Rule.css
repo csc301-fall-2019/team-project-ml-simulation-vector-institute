@@ -1,0 +1,12 @@
+.Rule {
+    display: flex;
+    margin: 0;
+}
+
+.Rule * {
+    margin-top: 0 !important;
+}
+
+.Rule input {
+    margin-left:10px;
+}

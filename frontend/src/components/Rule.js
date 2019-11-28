@@ -1,8 +1,8 @@
 import React from 'react';
-// import './Rule.css';
+import './Rule.css';
 
 const Rule = ({ children, name, ruleType, columnName, onDropdownChange,
-    onInputChange }) => <div style={{ display: "flex" }}>
+    onInputChange }) => <div className="Rule">
         <select name={name}
                 value={ruleType || "type"}
                 onChange={onDropdownChange}>
