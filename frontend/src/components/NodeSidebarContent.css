@@ -107,11 +107,13 @@
     margin-bottom: 24px;
 }
 
-.PlusIcon{
+.RuleIcon {
+    min-height: 20px;
+    min-width: 20px;
     cursor: pointer;
     transition: 0.4s;
 }
 
-.PlusIcon:hover {
+.RuleIcon:hover {
     fill: rgb(106, 106, 106);
 }

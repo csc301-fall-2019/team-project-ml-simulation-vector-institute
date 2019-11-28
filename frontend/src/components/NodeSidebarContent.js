@@ -5,7 +5,7 @@ import { editNodeProperties, deleteNode } from '../redux/actions'
 import Queue from './Queue';
 import NodeRule from './NodeRule';
 import ResourceRule from './ResourceRule';
-import {ReactComponent as PlusIcon} from '../plus.svg';
+import {ReactComponent as AddIcon} from '../add.svg';
 
 
 const stationTypes = ["reception", "triage", "doctor", "x-ray"];
@@ -290,7 +290,7 @@ export class NodeSidebarContent extends React.Component {
                 <div className="input-container">
                     <div className="add-remove-container">
                         <label>Node Rules</label><br/>
-                        <PlusIcon className="PlusIcon" onClick={this.addNewNodeRule} />
+                        <AddIcon className="RuleIcon" onClick={this.addNewNodeRule} />
                     </div>
                     {NodeRules}
                 </div>
@@ -298,7 +298,7 @@ export class NodeSidebarContent extends React.Component {
                 <div className="input-container">
                     <div className="add-remove-container">
                         <label>Resource Rules</label><br/>
-                        <PlusIcon className="PlusIcon" onClick={this.addNewResourceRule} />
+                        <AddIcon className="RuleIcon" onClick={this.addNewResourceRule} />
                     </div>
                     {ResourceRules}
                 </div>
