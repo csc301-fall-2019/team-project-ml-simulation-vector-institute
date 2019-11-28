@@ -49,7 +49,7 @@ class Node:
         self.output_process_ids = output_process_ids
 
         Node.node_dict[self.id] = self
-        self.node_rules = rules[:]
+        self.node_rules = rules
 
     def set_id(self, id):
         self.id = id
