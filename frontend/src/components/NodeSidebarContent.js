@@ -3,7 +3,8 @@ import './NodeSidebarContent.css';
 import { connect } from 'react-redux';
 import { editNodeProperties, deleteNode } from '../redux/actions'
 import Queue from './Queue';
-import Rule from './Rule';
+import NodeRule from './NodeRule';
+import ResourceRule from './ResourceRule';
 import {ReactComponent as PlusIcon} from '../plus.svg';
 
 
@@ -22,10 +23,11 @@ export class NodeSidebarContent extends React.Component {
         // console.log("NODESIDEBAR")
         // console.log(this.props.node)
         this.handleInputChange = this.handleInputChange.bind(this);
-        this.handleRuleChange = this.handleRuleChange.bind(this);
+        this.handleRuleChange = this.handleRuleTypeChange.bind(this);
         this.handleTextInputChange = this.handleTextInputChange.bind(this);
         this.addNewNodeRule = this.addNewNodeRule.bind(this);
         this.addNewResourceRule = this.addNewResourceRule.bind(this);
+        this.handleColumnNameChange = this.handleColumnNameChange.bind(this);
     }
 
     handleInputChange(event) {
@@ -49,21 +51,33 @@ export class NodeSidebarContent extends React.Component {
         });
     }
 
-    handleRuleChange(event, i) {
+    handleTextInputChange(event) {
+        this.setState({ tempText: event.target.value });
+    }
+
+    handleRuleTypeChange(event, i) {
         const name = event.target.name;
         const value = event.target.value;
 
         const rules = [...this.state.node[name]];
         rules[i] = {...rules[i], ruleType: value};
-        let new_node = Object.assign({}, this.state.node, {[name]: rules});
+        let new_node = {...this.state.node, [name]: rules};
 
         this.setState({
             node: new_node
         });
     }
 
-    handleTextInputChange(event) {
-        this.setState({ tempText: event.target.value });
+    handleColumnNameChange(event, i) {
+        const value = event.target.value;
+
+        const rules = [...this.state.node.nodeRules];
+        rules[i] = {...rules[i], columnName: value};
+        let new_node = {...this.state.node, nodeRules: rules};
+
+        this.setState({
+            node: new_node
+        });
     }
 
     addNewNodeRule() {
@@ -76,7 +90,7 @@ export class NodeSidebarContent extends React.Component {
     }
 
     addNewResourceRule() {
-        const rules = [...this.state.node.ResourceRules];
+        const rules = [...this.state.node.resourceRules];
         rules.push({ "ruleType": "" });
         let new_node = Object.assign({}, this.state.node, {resourceRules: rules});
         this.setState({
@@ -113,15 +127,22 @@ export class NodeSidebarContent extends React.Component {
 
     render() {
         console.log(this.state);
-    	// console.log("node queue type")
-        // console.log(this.state.node.queueType)
+
         const NodeRules = this.state.node.nodeRules.map((rule, i) =>
-            <Rule
+            <NodeRule
                 key={i}
-                name="nodeRules"
                 ruleType={rule.ruleType}
                 columnName={rule.columnName}
-                onDropdownChange={(e) => this.handleRuleChange(e, i)} 
+                onDropdownChange={(e) => this.handleRuleTypeChange(e, i)}
+                onInputChange={(e) => this.handleColumnNameChange(e, i)}
+            />
+        );
+
+        const ResourceRules = this.state.node.resourceRules.map((rule, i) =>
+            <ResourceRule
+                key={i}
+                ruleType={rule.ruleType}
+                onDropdownChange={(e) => this.handleRuleTypeChange(e, i)}
             />
         );
 
@@ -140,16 +161,15 @@ export class NodeSidebarContent extends React.Component {
                         <option value="x-ray">X-ray</option>
                         <option value="other">Other</option>
                     </select>
-                    {
-                        !stationTypes.includes(this.state.node.elementType) ?
-                            <input 
-                                type="text"
-                                name="elementType"
-                                value={this.state.tempText}
-                                onChange={this.handleTextInputChange}
-                                onBlur={this.handleInputChange}>
-                            </input>
-                        : null
+                    {!stationTypes.includes(this.state.node.elementType) &&
+                        <input 
+                            type="text"
+                            name="elementType"
+                            placeholder="Station Type"
+                            value={this.state.tempText}
+                            onChange={this.handleTextInputChange}
+                            onBlur={this.handleInputChange}>
+                        </input>
                     }
                 </div>
                 
@@ -273,6 +293,14 @@ export class NodeSidebarContent extends React.Component {
                         <PlusIcon className="PlusIcon" onClick={this.addNewNodeRule} />
                     </div>
                     {NodeRules}
+                </div>
+
+                <div className="input-container">
+                    <div className="rule-container">
+                        <label>Resource Rules</label><br/>
+                        <PlusIcon className="PlusIcon" onClick={this.addNewResourceRule} />
+                    </div>
+                    {ResourceRules}
                 </div>
 
                 <div className="input-container">
