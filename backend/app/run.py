@@ -190,7 +190,7 @@ def process_heap():
     # NOTE: THE FOLLOWING ACTIONS MUST BE DONE IN THIS ORDER!!!
     process_duration = patient_record.get_curr_duration()
     # get time when patient entered finishing nodes
-    join_queue_time = patient_record.get_end_time_of_last_process()
+    join_queue_time = patient_record.get_end_time_of_last_process() 
     # handle patient by placing it in its next node (either in a queue or directly into a resource)
     nodes_list[head_node_id].handle_finished_patient(head_resource_id)
     # get time when patient is leaving finishing node (which is also the time when patient joins current node)

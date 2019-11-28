@@ -58,7 +58,7 @@ def store_csv():
     return send_json_response({"response": "uploaded csv to " + os.path.join('/app/', secure_filename('test.csv'))})
 
 """
-Returns a json response.
+Returns a json response. 
 """
 def send_json_response(message: dict):
     resp = jsonify(message)
