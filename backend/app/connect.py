@@ -39,7 +39,10 @@ class WebsocketServer:
         loop = asyncio.new_event_loop()
         asyncio.set_event_loop(loop)
         self.wserver = websockets.serve(self.__producer_handler, port=self.port, loop=loop)
-        self.server = loop.run_until_complete(self.wserver)
+        try:
+            self.server = loop.run_until_complete(self.wserver)
+        except Exception:
+            self.close()
 
         loop.run_forever()
 
@@ -51,6 +54,62 @@ class WebsocketServer:
         asyncio.get_event_loop().stop()
         asyncio.get_event_loop().close()
 
+    async def get_formatted_stats(self, stats):
+        all_patients = [key for key in stats['patients']['process']]
+        set_pdata = set()
+        for patient in stats["patients"]['process']:
+            for key in stats["patients"]['process'][patient]:
+                set_pdata.add(key)
+        for patient in stats["patients"]['wait']:
+            for key in stats["patients"]['wait'][patient]:
+                set_pdata.add(key)
+        processes = list(set_pdata)
+        patient_headers = ["Patient ID"]
+        app.logger.info(stats)
+        for process in processes:
+            patient_headers.append(process + "_process_time")
+            patient_headers.append(process + "_wait_time")
+        patient_csv = [patient_headers]
+        for patient in all_patients:
+            res = [patient]
+            for process in processes:
+                if patient in stats['patients']['process'] and process in stats['patients']['process'][patient]:
+                    process_time = stats['patients']['process'][patient][process]
+                else:
+                    process_time = "None"
+                if patient in stats['patients']['wait'] and process in stats['patients']['wait'][patient]:
+                    wait_time = stats['patients']['wait'][patient][process]
+                else:
+                    wait_time = "None"
+                res.append(process_time)
+                res.append(wait_time)
+            patient_csv.append(res)
+
+        all_doctors = [key for key in stats['doctors']['seen']]
+        doctor_headers = ["Doctor ID", "seen"]
+        for patient in all_patients:
+            doctor_headers.append(patient)
+        doctor_csv = [doctor_headers]
+        for doctor in all_doctors:
+            res = [doctor, stats['doctors']['seen'][doctor]]
+            for patient in all_patients:
+                if patient in stats['doctors']['length'][doctor]:
+                    res.append(str(stats['doctors']['length'][doctor][patient]))
+                else:
+                    res.append("None")
+            doctor_csv.append(res)
+
+        hospital_headers = [key for key in stats['hospital']]
+        hosptial_csv = [hospital_headers]
+        hospital_data = []
+        for k, value in stats["hospital"].items():
+            hospital_data.append(value)
+
+        hosptial_csv.append(hospital_data)
+
+        formatted_stats = {"stats": stats["stats"], "hospital": hosptial_csv, "doctors": doctor_csv, "patients": patient_csv}
+        return formatted_stats
+
     async def __producer_handler(self, websocket, path):
         while True:
             check = self.process()
@@ -59,7 +118,8 @@ class WebsocketServer:
             message = self.producerFunc()
             if not check and not self.sent_stats:
                 stats = self.stats()
-                message = json.dumps(stats)
+                formatted_stats = await self.get_formatted_stats(stats)
+                message = json.dumps(formatted_stats)
                 self.sent_stats = True
                 await websocket.send(message)
                 self.close()

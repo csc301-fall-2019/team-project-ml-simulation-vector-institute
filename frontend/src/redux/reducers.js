@@ -1,25 +1,30 @@
-import { SHOW_LOGS_SIDEBAR, SHOW_NODE_SIDEBAR, UPDATE_PATIENT_LOCATION, SHOW_JSON_ENTRY_SIDEBAR, HIDE_SIDEBAR, EDIT_NODE_PROPERTIES, ADD_NODE, DELETE_NODE, CONNECT_NODE, DELETE_LINK, DELETE_LINK_MODE, BUILD_LINK_MODE, REPLACE_NODE_LIST} from './actions';
+import { SHOW_LOGS_SIDEBAR, SHOW_NODE_SIDEBAR, UPDATE_PATIENT_LOCATION, SHOW_JSON_ENTRY_SIDEBAR, HIDE_SIDEBAR, EDIT_NODE_PROPERTIES, ADD_NODE, DELETE_NODE, CONNECT_NODE, DELETE_LINK, DELETE_LINK_MODE, BUILD_LINK_MODE, REPLACE_NODE_LIST, SHOW_LINK_SIDEBAR, ADD_PREDICTED_CHILD, REMOVE_PREDICTED_CHILD, SIMULATION_STARTED} from './actions';
 import ProcessNode from '../models/ProcessNode';
 import Patient from '../models/Patient';
 import { object } from 'prop-types';
+if(process.env.REACT_DEV_ENV == "production"){
+    console.log = function() {}
 
+}
 const initialState = {
     showLogsSidebar: false,
     showNodeSidebar: false,
     showJSONEntrySidebar: false,
+    showLinkSidebar: false,
     shouldDeleteLink: false,
     shouldBuildLink: false, 
+    simulationStarted: false,
     linkBeingBuilt: [], // the ID's of 2 nodes between which a link is being constructed.
     nodeCount: 5, // max ID of any node
     nodes: [
         new ProcessNode(0, "reception", "fixed", [5], 1,
-            "priority queue", "", [1], [], "acuity"),
-        new ProcessNode(1, "triage", "fixed", [3], 1,
-            "priority queue", "", [2, 3], [], "acuity"),
-        new ProcessNode(2, "doctor", "fixed", [10], 1,
-            "priority queue", "", [3], [], "acuity"),
-        new ProcessNode(3, "x-ray", "binomial", [1, 1], 1,
-            "priority queue", "", [], [], "acuity")
+            "priority queue", "", [1], [], "acuity", [], []),
+        new ProcessNode(1, "triage", "fixed", [3], 2,
+            "priority queue", "", [2, 3], [], "acuity", [], []),
+        new ProcessNode(2, "doctor", "fixed", [10], 3,
+            "priority queue", "", [3], [], "acuity", [], []),
+        new ProcessNode(3, "x-ray", "binomial", [1, 1], 2,
+            "priority queue", "", [], [], "acuity", [], [])
         // {
         //     "id": 0,
         //     "elementType": "reception",
@@ -104,11 +109,13 @@ function EDSimulation(state = initialState, action) {
             return Object.assign({}, state, {
                 showLogsSidebar: !state.showLogsSidebar, // to allow for toggling
                 showNodeSidebar: false,
+                showLinkSidebar: false,
                 showJSONEntrySidebar: false
             });
         case SHOW_NODE_SIDEBAR:
             return Object.assign({}, state, {
                 showLogsSidebar: false, 
+                showLinkSidebar: false,
                 showNodeSidebar: !action.shouldHide, 
                 showJSONEntrySidebar: false
             });
@@ -116,13 +123,23 @@ function EDSimulation(state = initialState, action) {
             return Object.assign({}, state, {
                 showLogsSidebar: false, 
                 showNodeSidebar: false, 
+                showLinkSidebar: false,
                 showJSONEntrySidebar: !state.showJSONEntrySidebar // to allow for toggling
             }); 
+        case SHOW_LINK_SIDEBAR:
+            console.log(action)
+            return Object.assign({}, state, {
+                showLogsSidebar: false,
+                showNodeSidebar: false, 
+                showJSONEntrySidebar: false,
+                showLinkSidebar: !action.shouldHide
+            });  
         case HIDE_SIDEBAR:
             return Object.assign({}, state, {
                 showLogsSidebar: false, 
                 showNodeSidebar: false, 
-                showJSONEntrySidebar: false
+                showJSONEntrySidebar: false,
+                showLinkSidebar: false
             }); 
         case UPDATE_PATIENT_LOCATION:
             return  Object.assign({}, state, {
@@ -190,64 +207,54 @@ function EDSimulation(state = initialState, action) {
             else {
                 // console.log("selected link source");
                 
-                
                 return Object.assign({}, state,  // add the source node
                     {   linkBeingBuilt: [action.nodeId],
                     }) 
             }
-            
-
+        case ADD_PREDICTED_CHILD:    
+            return Object.assign({}, state, {
+                nodes: addPredictedChildToParent(state.nodes, action.parent, action.child)
+            })
+        case REMOVE_PREDICTED_CHILD:
+            console.log("removing predicted child")
+            console.log(removePredictedChildFromParent(state.nodes, action.parent, action.child))
+            return Object.assign({}, state, {
+                nodes: removePredictedChildFromParent(state.nodes, action.parent, action.child)
+            })
+        case SIMULATION_STARTED:
+                return Object.assign({}, state, {
+                    simulationStarted: true
+                })
         default:
             return state
     }
 }
 const movePatient = (nodes, patient, currNode, nextNode, patientAcuity, inQueue) => {
     // moves patient A from startNode to endNode
-    console.log("in move patient ");
-    console.log("before");
-    if (currNode != -1){
-        console.log("inQueue", inQueue, "patient id", patient, "pAcuity", patientAcuity, "currentnode", currNode, "nextnode",nextNode)
-    }
     let clonedNodes = JSON.parse(JSON.stringify(nodes))
 
     // if the first node is the patient loadeer
     if (currNode == -1){
-        if (inQueue){ 
-            console.log("added -------------");
-            console.log("patient id", patient, "pAcuity", patientAcuity, "currentnode", currNode, "nextnode",nextNode)
-            clonedNodes[0].patients.push(new Patient(patient, patientAcuity))        
-        }
-        console.log({clonedNodes});
         return clonedNodes
     }
 
-    // remove the patient from their current queue/resource
+
     let patientsWithoutCurPatient;
     let processingListWithoutCurPatient;
-    clonedNodes.forEach((node) => {
-    //    console.log(node.id, "vs", currNode);
-       if (node.id == currNode){
-        //    console.log("cur patient", patientAcuity, patient);
-           patientsWithoutCurPatient = node.patients.filter((currPatient) => currPatient.id != patient );
-           processingListWithoutCurPatient = node.processing.filter((currPatient) => currPatient.id != patient );
-           node.patients = patientsWithoutCurPatient;
-           node.processing = processingListWithoutCurPatient;
-           
-        }
-    });
-
-   
+    // add patient to the node its going to
     const newNodesList = clonedNodes.map((node) => {
         const newCurNode = {...node}
         if (nextNode == "end"){
-            // remove patient from all resources and patient lists
-            newCurNode.patients = node.patients.filter((currPatient) => currPatient.id != patient );
-            newCurNode.processing = node.processing.filter((currPatient) => currPatient.id != patient );
+            // remove patient from all resources if its leaving a resource
+            newCurNode.processing = node.processing.filter((currPatient) => {return parseInt(currPatient.id) != parseInt(patient) });
+
         }else {
             // add them to the correct one based on the inqueue value and the value of nextnodeid
-            console.log("added -------------");
-            console.log("patient id", patient, "pAcuity", patientAcuity, "currentnode", currNode, "nextnode",nextNode)
-            if (node.id == nextNode){
+
+            if (parseInt(node.id) === parseInt(nextNode)){
+
+                console.log("added -------------");
+                console.log(node.id)
                 if (inQueue){
                     newCurNode.patients.push(new Patient(patient, patientAcuity))
                 } else {
@@ -257,8 +264,37 @@ const movePatient = (nodes, patient, currNode, nextNode, patientAcuity, inQueue)
         }      
         return newCurNode;
     });
-    console.log({newNodesList});
-    return newNodesList; 
+    let removedNodes = newNodesList.map((node) => {
+        if(nextNode == "end"){
+            // already removed from resources previously
+            return node
+        }
+        // if patient is going to a resource, they cannot be in any other resource
+            if(!inQueue){
+ 
+               // patients have to be removed from a queue of the node they are being processed at 
+               if(parseInt(node.id) == parseInt(nextNode)){
+
+                    patientsWithoutCurPatient = []
+                   for(let i = 0; i < node.patients.length; i++){
+                        if(parseInt(node.patients[i].id) != parseInt(patient)){
+                            patientsWithoutCurPatient.push(node.patients[i])
+
+                        }
+                   }
+                
+                    node.patients = patientsWithoutCurPatient
+
+               }
+               
+
+            }
+           
+        
+        return node
+    });
+
+    return removedNodes; 
 }
 
 function addNewNode(nodes, nodeNum){
@@ -277,6 +313,8 @@ function addNewNode(nodes, nodeNum){
         "priorityFunction": "newNode",
         "children": [],
         "patients": [],
+        "predictedChildren": [],
+        "processing": []
     })
 
     // modifying clonedNodes doesn't seem to modify original nodes list...
@@ -335,9 +373,36 @@ function deleteLinkFromState(nodes, sourceId, targetId){    // need to delete fr
 
     // cannot have duplicate links
     node_to_update.children.splice(index, 1) 
+
+    // also remove child as predicted edge if it exists
+    clonedNodes = removePredictedChildFromParent(clonedNodes, sourceId, targetId); 
     
     return clonedNodes;
 }
+
+function addPredictedChildToParent(nodes, parentId, childId) {
+    let clonedNodes = JSON.parse(JSON.stringify(nodes))
+    let node_to_update = clonedNodes.find(node => node.id == parentId);
+    let index = node_to_update.predictedChildren.indexOf(childId);
+    if (index <= -1) {
+        node_to_update.predictedChildren.push(childId)
+    }
+    return clonedNodes;
+}
+
+function removePredictedChildFromParent(nodes, parentId, childId) {
+    let clonedNodes = JSON.parse(JSON.stringify(nodes))
+    let node_to_update = clonedNodes.find(node => node.id == parentId);
+    let index = node_to_update.predictedChildren.indexOf(childId);
+    if (index <= -1) {
+        console.log(`Warning: child is already not a predicted child: (parent: ${parentId}, child: ${childId})`);
+    }
+
+    node_to_update.predictedChildren.splice(index, 1) 
+    return clonedNodes;
+}
+
+
 
 
 
