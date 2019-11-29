@@ -38,7 +38,7 @@ packet_start = -1
 # default: send 5 mins of data
 packet_duration = 300
 
-# default: send every 5 seconds
+# default: send every 1 second
 packet_rate = 1
 
 # instantiate statistics
