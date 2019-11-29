@@ -49,7 +49,9 @@ all_patients = {}
 
 counter = 0
 
-
+"""
+Creates a node (with its queue) object for each JSON element and sets node and resource rules
+"""
 def create_queues():
     global initial_time, nodes_list
 
@@ -63,7 +65,6 @@ def create_queues():
 
         if "nodeRules" in node:
             node_rules = rule_creator.create_rules(type="node", node_rules= node["nodeRules"], node_id=node["id"], canvas=canvas)
-            app.logger.info("XXXXXXXXXXXXXXXXXXXXXXXXx\n" + str(node_rules))
         else:
             node_rules = []
 
@@ -113,14 +114,9 @@ def create_queues():
             all_patients[next_patient.get_id()] = next_patient
 
 
-# """
-# Create event heaps
-# """
 """
 Sends changes to frontend and repeats at intervals dictated by packet_rate
 """
-
-
 def send_e():
     global event_changes
     if len(event_changes) == 0:
@@ -174,7 +170,9 @@ def send_e():
 
     return json.dumps({"Events": new_changes})
 
-
+"""
+Update global time and handles next event in heap
+"""
 def process_heap():
     # exit condition for simulation loop
     if len(event_heap) == 0:
@@ -264,7 +262,9 @@ def report_statistics():
 def get_curr_time():
     return GlobalTime.time
 
-
+"""
+Simulation starting point
+"""
 def main(args=()):
     app.logger.info("starting simulation in main")
     GlobalTime.time = 0
