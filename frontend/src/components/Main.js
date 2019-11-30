@@ -93,8 +93,8 @@ class Main extends React.Component {
                 const eventData = JSON.parse(event.data)
                 // console.log(eventData)
                 const events = eventData["Events"]
-                console.log("events")
-                console.log(events)
+                // console.log("events")
+                // console.log(events)
                 let updated_events = []
                 if(events != undefined && events.length != []){
                     let new_events = this.state.events
@@ -105,8 +105,6 @@ class Main extends React.Component {
                             new_events = new_events.concat(this.parseEventData(event))
                             updated_events.push(event)
 
-                        }else{
-                            console.log("REMOVED", i, event)
                         }
                         prev = event
 
@@ -114,19 +112,19 @@ class Main extends React.Component {
                     this.setState({
                     events: new_events
                     })
-                    console.log(events, updated_events)
+                    // console.log(events, updated_events)
                     this.updateNodePatients(updated_events)
                 }
                 else if(eventData["stats"] == "true"){
                     delete eventData['stats']
-                    console.log("recieved stats")
-                    console.log(eventData)
+                    // console.log("recieved stats")
+                    // console.log(eventData)
                     this.setState({
                     events: this.state.events.concat({message: JSON.stringify(eventData)}),
                     run: false,
                     stats: eventData
                     })
-                    console.log({eventData});
+                    // console.log({eventData});
                     this.child.updateRunButton()
                 }
         }
@@ -179,10 +177,10 @@ class Main extends React.Component {
     updateNodePatients(new_events) {
         // console.log("in updatenodepatients");
         // console.log(this.state.events);
-        
-        new_events.forEach((event) => {    
-            this.props.updatePatientLocation(event['patientId'], event['curNodeId'], event['nextNodeId'], event['patientAcuity'], event['inQueue'])
-        })
+        this.props.updatePatientLocation(new_events)
+        // new_events.forEach((event) => {    
+        //     this.props.updatePatientLocation(event['patientId'], event['curNodeId'], event['nextNodeId'], event['patientAcuity'], event['inQueue'])
+        // })
     }
 
     renderSidebarContent() {
@@ -212,9 +210,9 @@ class Main extends React.Component {
         return <div className="object">Hello world</div>
     }
     
-    update_graph(nodes){
+    update_graph(nodes){// Map the store's node model to rd3g's node model
         let graphical_data = {nodes: [], links: []}
-        nodes.map( // map the JSON representation of the node to the representation required by the graph
+        nodes.map( 
             (node) => {graphical_data.nodes.push(
                 { 
                     id: `${node.id}`,
@@ -258,8 +256,8 @@ class Main extends React.Component {
     }
     linkClick(source, target){
         if (this.props.shouldDeleteLink){
-            // react-d3-graph gives strings for these...            
-            this.props.deleteLink(parseInt(source), parseInt(target))
+            
+            this.props.deleteLink(parseInt(source), parseInt(target)) // react-d3-graph gives strings for these...            
         } else {
             const shouldHide = this.state.selectedLink?.parentId?.toString() == source && this.state.selectedLink?.childId?.toString() == target
             
@@ -327,7 +325,7 @@ class Main extends React.Component {
     }
 }
 
-const graphConfig = { // TODO: move this into store
+const graphConfig = { 
     nodeHighlightBehavior: true,
     width: window.innerWidth,
     height: window.innerHeight,
@@ -340,8 +338,6 @@ const graphConfig = { // TODO: move this into store
     },
     link: {
         type: "CURVE_SMOOTH",
-        // could make straight if the two nodes are not pointing at eachother.
-        // needs to be round. otw cannot click link that is rendered
     },
 };
 
@@ -366,8 +362,8 @@ const mapDispatchToProps = dispatch => {
         hideSidebar: () => {
             dispatch(hideSidebar())
         },
-        updatePatientLocation: (patient, currNode, newNode, patientAcuity, inQueue) => {
-            dispatch(updatePatientLocation(patient, currNode, newNode, patientAcuity, inQueue))
+        updatePatientLocation: (events) => {
+            dispatch(updatePatientLocation(events))
         },
         deleteLink: (sourceId, targetId) => {
             dispatch(deleteLink(sourceId, targetId))

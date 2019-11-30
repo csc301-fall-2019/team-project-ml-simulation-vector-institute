@@ -47,16 +47,15 @@ export const addToLogs = (message) => {
     return {type: ADD_TO_LOGS, message: message}
 }
 
-export const updatePatientLocation = (patient, currNode, newNode, patientAcuity, inQueue) => {
-    return {type: UPDATE_PATIENT_LOCATION, currNode: currNode,
-            newNode: newNode,  patient: patient,
-            pAcuity: patientAcuity, inQueue: inQueue}
+export const updatePatientLocation = (events) => {
+    return {type: UPDATE_PATIENT_LOCATION, events: events}
 }
 export function addNode(){
     return {type: ADD_NODE}
 }
 
-export function editNodeProperties(newProps){ // newprops should be a copy of the node being edited, with the features updated
+export function editNodeProperties(newProps){ 
+    // newprops should be a copy of the node being edited, with the features updated
     return {type: EDIT_NODE_PROPERTIES, newProps: newProps}
     
 }
