@@ -76,20 +76,18 @@
 <h1 id="emergency-room-simulationteam-22">Emergency Room Simulation/Team 22</h1>
 <h2 id="description">Description</h2>
 <ul>
-<li>visualizER Emergency room simulator which is highly configurable and can simulate a broad range of scenarios. It can be used by medical professionals/researchers to determine bottlenecks and areas of improvement in the emergency room which would benefit most from added resources.</li>
+<li><strong>visualizER</strong> is an Emergency room simulator which provides medical professionals and researchers a way to visualize the impact of workflow changes in the emergency room.</li>
+<li>Can be used by medical professionals to find the bottlenecks in the emergency room where they should allocate more resources.</li>
+<li>Can be used by Researchers to test the efficiency of hypothetical hospital workflows.</li>
+<li>Changes on an actual workflow are not feasible in a real working environment since it would require overwhelming amounts of hospital downtime in order to add and rearrange processes in the hospital.</li>
 </ul>
-<p><!-- * What is the problem you're trying to solve? -->
-  We want to provide medical professionals and researchers with a way to visualize the impact of workflow changes in the emergency room. To do this, our emergency room simulator provides users with high-level views, as well as detailed statistics on their specified emergency room. For example, a user may find value from this when making informed decisions about resource allocation in their emergency room.
-  In addition, our lightweight and easy-to-use application allows researchers to test the efficiency of hypothetical hospital workflows. This would not be feasible in a real working environment since it would require overwhelming amounts of hospital downtime in order to add and rearrange processes in the hospital.</p>
-<p><!-- * Is there any context required to understand **why** the application solves this problem? -->
-  In the waiting room of a hospital, each patient has an arrival time and a specific acuity (severity of condition). The user can specify the order of patients that leave the waiting queue based on each patient's acuity and arrival time. Our application uses multiple queue structures (e.g. stack, priority queue) in order to meet the user expectations.
-  Our application also uses statistical distributions to simulate the random variations in the amount of time a patient requires to receive treatment, as opposed to simpler models which assume patients always take the same time. This allows our model to be more accurate and more effectively represent reality.</p>
 <h2 id="key-features">Key Features</h2>
 <p><!-- * Describe the key features in the application that the user can access
  * Feel free to provide a breakdown or detail for each feature that is most appropriate for your application -->
- * Visual Representation of the emergency room: Users can create nodes representing hospital stations(e.g. reception, triage, patient-doctor interaction, x-ray machine) and create paths between those nodes to represent the ability for patients to go between stations. The positions of patients are represented by queues(e.g. lineups) at each station.
- * Data Input: Users input data regarding patients' medical state and required medical operations(e.g. a visit to the x-ray, or a talk with a doctor). Users also input the estimated wait times and number of "actors" (e.g. doctors) at each station, such that patients can queue for stations realistically. The behavior of the given patients, as well as their interactions with the hospital stations will be simulated. Another point of input is the rules by which patients are selected from the queue for a given station, e.g. one station may choose to select patients based on acuity, and another station may choose to select patients based on arrival time.
- * Data Output: Events in the emergency room (e.g. a patient going from the X-ray machine to a doctor), and other statistics (e.g. actual wait times) are all recorded and saved.</p>
+ * <strong>Visual Representation of the emergency room workflow</strong>: Users can create nodes representing hospital stations(e.g. reception, triage, patient-doctor interaction, x-ray machine) and create paths between those nodes to represent the ability for patients to go between stations. The positions of patients are represented by queues(e.g. lineups) at each station. 
+ <!--* Data Input: Users input data regarding patients' medical state and required medical operations(e.g. a visit to the x-ray, or a talk with a doctor). Users also input the estimated wait times and number of "actors" (e.g. doctors) at each station, such that patients can queue for stations realistically. The behavior of the given patients, as well as their interactions with the hospital stations will be simulated. Another point of input is the rules by which patients are selected from the queue for a given station, e.g. one station may choose to select patients based on acuity, and another station may choose to select patients based on arrival time.-->
+ * <strong>Live Visualization of patient flow through the ER</strong>: users can see how patients move from station to station, and where bottlenecks appear.
+ * <strong>Statistics Report</strong>: All statistics (e.g. actual wait times) on Emergency Room performance, patient wait times are recorded and saved to a CSV.</p>
 <h2 id="system-requirements-for-windows">System Requirements for Windows</h2>
 <ul>
 <li>Windows 10 64-bit: Pro, Enterprise, or Education (Build 15063 or later)</li>
@@ -402,5 +400,5 @@ by clicking on the "download" button in the navigation bar.
 
 <!--
 MkDocs version : 1.0.4
-Build Date UTC : 2019-12-01 16:26:40
+Build Date UTC : 2019-12-01 16:38:32
 -->
