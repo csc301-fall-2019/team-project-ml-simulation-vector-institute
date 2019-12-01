@@ -52,71 +52,6 @@ all_patients = {}
 
 counter = 0
 
-<<<<<<< HEAD
-"""
-Creates a node (with its queue) object for each JSON element and sets node and resource rules
-"""
-def create_queues():
-    global initial_time, nodes_list
-
-    rule_creator = RuleCreatorFactory()
-
-    for node in canvas:
-        node_rules = []
-
-        # create all of the rules here
-        # TODO: delete this and create actual rules from JSON once JSON format is created
-
-        if "nodeRules" in node:
-            node_rules = rule_creator.create_rules(type="node", node_rules= node["nodeRules"], node_id=node["id"], canvas=canvas)
-        else:
-            node_rules = []
-
-        # create node
-        nodes_list[node["id"]] = Node(node["id"], node["queueType"], node["priorityFunction"], node["numberOfActors"],
-                                      process_name=node["elementType"], distribution_name=node["distribution"],
-                                      distribution_parameters=node["distributionParameters"], output_process_ids=node["children"], rules=node_rules,
-                                      priority_type=node["priorityType"])
-                                      
-
-        # get list of all resources for the node
-        if "resourceRules" in node:
-            list_of_resources = nodes_list[node["id"]].get_list_of_resources()
-
-            # generate a list of new rules for each resource
-            for resource in list_of_resources:
-                resource_rules = rule_creator.create_rules(type= "resource", resource_rules= node["resourceRules"], node_id= node["id"], resource= resource)
-                resource.set_resource_rules(resource_rules)
-        else:
-            for resource in list_of_resources:
-                resource.set_resource_rules([])
-
-        # TODO: why do we need this conditional. Can't we just add it outside of the for loop?
-        # create patient_loader node when reception is found
-        if node["elementType"] == "reception":
-            nodes_list[-1] = Node(-1, "queue",  None, 1, process_name="patient_loader",
-                                          distribution_name="fixed", distribution_parameters=[0],
-                                          output_process_ids=[node["id"]], priority_type="")
-
-    app.logger.info("open csv")
-    # read csv (for now, all patients added to reception queue at beginning)
-    with open("/app/test.csv") as csvfile:
-        csvfile.seek(0)
-        dict_reader = csv.DictReader(csvfile, delimiter=',')
-        for row in dict_reader:
-            app.logger.info(row)
-            if initial_time is None:
-                initial_time = row["time"]
-            FMT = '%Y-%m-%d %H:%M:%S.%f'
-            patient_time = datetime.strptime(
-                row["time"], FMT) - datetime.strptime(initial_time, FMT)
-            patient_time = float(patient_time.seconds)/60
-            row[START_TIME] = patient_time
-            next_patient = Patient(row)
-            # All of the patients first get loaded up into the
-            nodes_list[-1].put_patient_in_node(next_patient)
-            all_patients[next_patient.get_id()] = next_patient
-=======
 
 class SimulationWorker(threading.Thread):
     """
@@ -184,7 +119,6 @@ class SimulationWorker(threading.Thread):
                 nodes_list[-1].put_patient_in_node(next_patient)
                 all_patients[next_patient.get_id()] = next_patient
 
->>>>>>> 9500ca1111cca47c123f3ae32b7a21719e4a3b53
 
 
 """
@@ -214,13 +148,7 @@ def send_e():
             pass
         # event where patient left a resource
         elif event_changes[0].get_finished() is True:
-<<<<<<< HEAD
-            # app.logger.info("Patient: " + str(all_patients[event_changes[0].get_patient_id()].get_id()) + " exited")
-                # if cur node and next node are same and inqueue is true don't set,
-                # log it as an err 
-=======
             app.logger.info("Patient: " + str(all_patients[event_changes[0].get_patient_id()].get_id()) + " exited")
->>>>>>> 9500ca1111cca47c123f3ae32b7a21719e4a3b53
             event_dict = {
                 "patientAquity": all_patients[event_changes[0].get_patient_id()].get_acuity(),
                 "patientId": all_patients[event_changes[0].get_patient_id()].get_id(),

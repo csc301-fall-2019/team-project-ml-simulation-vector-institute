@@ -7,23 +7,6 @@ import time
 
 app = Flask(__name__)
 
-<<<<<<< HEAD
-import logging
-
-# Stop the loop concurrently
-@asyncio.coroutine
-def exit():
-    loop = asyncio.get_event_loop()
-    # app.logger.info("Stop")
-    loop.stop()
-
-
-def ask_exit():
-    for task in asyncio.Task.all_tasks():
-        task.cancel()
-    asyncio.ensure_future(exit())
-=======
->>>>>>> 9500ca1111cca47c123f3ae32b7a21719e4a3b53
 
 class WebsocketServer:
     """
@@ -77,15 +60,6 @@ class WebsocketServer:
         self.server = None
 
     def close(self):
-<<<<<<< HEAD
-        self.server.close()
-        # app.logger.info("closing sockets")
-        asyncio.get_event_loop().run_until_complete(self.server.wait_closed())
-        asyncio.get_event_loop().stop()
-        asyncio.get_event_loop().close()
-
-    async def get_formatted_stats(self, stats):
-=======
         """
         Close websocket
         """
@@ -98,7 +72,6 @@ class WebsocketServer:
         :param stats: Dictionary of statistics
         """
         # get all patients
->>>>>>> 9500ca1111cca47c123f3ae32b7a21719e4a3b53
         all_patients = [key for key in stats['patients']['process']]
         set_pdata = set()
         # get all processes
@@ -110,12 +83,8 @@ class WebsocketServer:
                 set_pdata.add(key)
         processes = list(set_pdata)
         patient_headers = ["Patient ID"]
-<<<<<<< HEAD
-        # app.logger.info(stats)
-=======
         app.logger.info(stats)
         # set up patient.csv headers
->>>>>>> 9500ca1111cca47c123f3ae32b7a21719e4a3b53
         for process in processes:
             patient_headers.append(process + "_process_time")
             patient_headers.append(process + "_wait_time")
