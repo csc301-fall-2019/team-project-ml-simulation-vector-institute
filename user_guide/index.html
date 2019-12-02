@@ -4,14 +4,14 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="None">
         
         
-        <link rel="shortcut icon" href="img/favicon.ico">
-        <title>ER | Visualizer User Guide</title>
-        <link href="css/bootstrap-custom.min.css" rel="stylesheet">
-        <link href="css/font-awesome.min.css" rel="stylesheet">
-        <link href="css/base.css" rel="stylesheet">
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>User Guide - ER | Visualizer Guide</title>
+        <link href="../css/bootstrap-custom.min.css" rel="stylesheet">
+        <link href="../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
         <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!--[if lt IE 9]>
@@ -19,13 +19,13 @@
             <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
         <![endif]-->
 
-        <script src="js/jquery-1.10.2.min.js" defer></script>
-        <script src="js/bootstrap-3.0.3.min.js" defer></script>
+        <script src="../js/jquery-1.10.2.min.js" defer></script>
+        <script src="../js/bootstrap-3.0.3.min.js" defer></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
         <script>hljs.initHighlightingOnLoad();</script> 
     </head>
 
-    <body class="homepage">
+    <body>
 
         <div class="navbar navbar-default navbar-fixed-top" role="navigation">
             <div class="container">
@@ -39,7 +39,7 @@
                         <span class="icon-bar"></span>
                         <span class="icon-bar"></span>
                     </button>
-                    <a class="navbar-brand" href=".">ER | Visualizer User Guide</a>
+                    <a class="navbar-brand" href="..">ER | Visualizer Guide</a>
                 </div>
 
                 <!-- Expanded navigation -->
@@ -47,10 +47,10 @@
                         <!-- Main navigation -->
                         <ul class="nav navbar-nav">
                             <li class="active">
-                                <a href=".">Home</a>
+                                <a href="./">User Guide</a>
                             </li>
                             <li >
-                                <a href="developer_site/">About</a>
+                                <a href="../dev_guide/">Developer Guide</a>
                             </li>
                         </ul>
 
@@ -60,6 +60,16 @@
                                 <i class="fa fa-search"></i> Search
                             </a>
                         </li>
+                            <li class="disabled">
+                                <a rel="next" >
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li >
+                                <a rel="prev" href="../dev_guide/">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
                     </ul>
                 </div>
             </div>
@@ -119,7 +129,7 @@
 <li>4GB system RAM</li>
 <li>BIOS-level hardware virtualization support must be enabled in the BIOS settings (see image).</li>
 </ul>
-<p><img alt="virtualization example" src="virtualization-enabled.png" /></p>
+<p><img alt="virtualization example" src="../virtualization-enabled.png" /></p>
 <h2 id="installing-and-running-docker-desktop-on-windows">Installing and running Docker Desktop on Windows</h2>
 <ul>
 <li>
@@ -245,13 +255,13 @@ This is also customizable in case the port on the user's computer is already in 
 <li>Click the "Add Node" button in the navigation bar. A node will appear on the 
 screen that you position by can dragging around. The node's properties can be 
 specified by clicking on it and modifying the fields in the sidebar which opens.
-<img alt="Create a node" src="add_node.png" /></li>
+<img alt="Create a node" src="../add_node.png" /></li>
 </ul>
 <h5 id="how-to-delete-a-node">How to delete a node</h5>
 <ul>
 <li>Click on a node. A side panel should appear. Scroll to the bottom
 and click on the "delete" button.
-<img alt="Delete a node" src="delete_node.png" /></li>
+<img alt="Delete a node" src="../delete_node.png" /></li>
 </ul>
 <h5 id="how-to-create-a-link">How to create a link</h5>
 <ul>
@@ -264,38 +274,38 @@ When you are finished click on the "build links: on" button
 to turn off link building. This last step is important
 so that when you click on nodes you aren't accidentally building
 links.
-<img alt="Build a link" src="build_links.png" /></li>
+<img alt="Build a link" src="../build_links.png" /></li>
 </ul>
 <h5 id="how-to-delete-a-link">How to delete a link</h5>
 <ul>
 <li>Click on the link you want to delete and, in the sidebar, click "Delete edge".
-<img alt="Delete a link" src="delete_edge.png" /></li>
+<img alt="Delete a link" src="../delete_edge.png" /></li>
 </ul>
 <h5 id="how-to-add-a-predicted-edge">How to add a predicted edge</h5>
 <ul>
 <li>Create a link. Click on the link and, in the sidebar, toggle "Predicted Edge". Predicted edges will appear as dashed lines in the user interface.
-<img alt="Create predicted edge" src="set_predicted_edge.png" /></li>
+<img alt="Create predicted edge" src="../set_predicted_edge.png" /></li>
 </ul>
 <h5 id="how-to-manually-enter-a-custom-json">How to manually enter a custom JSON</h5>
 <ul>
 <li>Open the JSON entry and clear the entry box. Paste in your custom JSON and press 
 submit.
-<img alt="Custom JSON1" src="howcustomjson1.png" />
-<img alt="Custom JSON2" src="howcustomjson2.png" />
-<img alt="Custom JSON3" src="howcustomjson3.png" /></li>
+<img alt="Custom JSON1" src="../howcustomjson1.png" />
+<img alt="Custom JSON2" src="../howcustomjson2.png" />
+<img alt="Custom JSON3" src="../howcustomjson3.png" /></li>
 </ul>
 <h5 id="how-to-upload-a-csv">How to upload a csv</h5>
 <ul>
 <li>Click on the "choose file" button. Select your csv file. Then
 click on the upload button to use the CSV file. 
-<img alt="Upload CSV" src="howuploadcsv.png" /></li>
+<img alt="Upload CSV" src="../howuploadcsv.png" /></li>
 </ul>
 <h5 id="adding-rules">Adding rules</h5>
 <ul>
 <li>Click on a node that you want to add a rule to. You can add both node rules 
 and resource rules. For each node rule that you add, you have to specify a
 column name, which corresponds to the column name in the CSV file uploaded.
-<img alt="Add Custom Rules" src="add_rule.png" /></li>
+<img alt="Add Custom Rules" src="../add_rule.png" /></li>
 </ul>
 <h5 id="modifying-the-simulation-speed">Modifying the simulation speed</h5>
 <ul>
@@ -305,20 +315,20 @@ frontend. Packet duration controls how much time passes in the simulation.
 For example, if packet rate is set to 1 and the packet duration is set to 5, 
 then the frontend will be updated every second with 5 minutes of simulation data.<br />
 <strong>Note</strong>: This has to be set before starting the simulation
-<img alt="Modify Simulation Speed" src="simulation_speed.png" /></li>
+<img alt="Modify Simulation Speed" src="../simulation_speed.png" /></li>
 </ul>
 <h5 id="how-to-run-simulation">How to run simulation</h5>
 <ul>
 <li>Once process nodes have been set up and a patient CSV has been uploaded, 
 press the Run button.
-<img alt="How Run" src="howrun.png" /></li>
+<img alt="How Run" src="../howrun.png" /></li>
 </ul>
 <h5 id="how-to-get-statistics">How to get statistics</h5>
 <ul>
 <li>After the simulation has completely finished running,
 you can download the statistics for the simulation
 by clicking on the "download" button in the navigation bar.
-<img alt="How Upload CSV" src="howuploadcsv.png" /></li>
+<img alt="How Upload CSV" src="../howuploadcsv.png" /></li>
 </ul>
 <h2 id="csv">CSV</h2>
 <ol>
@@ -371,11 +381,11 @@ as the color gets lights so light red has a higher acuity than dark red.</li>
             <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
         </footer>
         <script>
-            var base_url = ".",
+            var base_url = "..",
                 shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
         </script>
-        <script src="js/base.js" defer></script>
-        <script src="search/main.js" defer></script>
+        <script src="../js/base.js" defer></script>
+        <script src="../search/main.js" defer></script>
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
     <div class="modal-dialog">
@@ -443,8 +453,3 @@ as the color gets lights so light red has a higher acuity than dark red.</li>
 
     </body>
 </html>
-
-<!--
-MkDocs version : 1.0.4
-Build Date UTC : 2019-12-02 05:07:04
--->

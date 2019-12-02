@@ -4,14 +4,14 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="None">
         
         
-        <link rel="shortcut icon" href="img/favicon.ico">
-        <title>ER | Visualizer Developer Guide</title>
-        <link href="css/bootstrap-custom.min.css" rel="stylesheet">
-        <link href="css/font-awesome.min.css" rel="stylesheet">
-        <link href="css/base.css" rel="stylesheet">
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Developer Guide - ER | Visualizer Guide</title>
+        <link href="../css/bootstrap-custom.min.css" rel="stylesheet">
+        <link href="../css/font-awesome.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css">
         <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!--[if lt IE 9]>
@@ -19,27 +19,72 @@
             <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
         <![endif]-->
 
-        <script src="js/jquery-1.10.2.min.js" defer></script>
-        <script src="js/bootstrap-3.0.3.min.js" defer></script>
+        <script src="../js/jquery-1.10.2.min.js" defer></script>
+        <script src="../js/bootstrap-3.0.3.min.js" defer></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js"></script>
         <script>hljs.initHighlightingOnLoad();</script> 
     </head>
 
-    <body class="homepage">
+    <body>
 
+        <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+            <div class="container">
+
+                <!-- Collapsed navigation -->
+                <div class="navbar-header">
+                    <!-- Expander button -->
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="..">ER | Visualizer Guide</a>
+                </div>
+
+                <!-- Expanded navigation -->
+                <div class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li >
+                                <a href="../user_guide/">User Guide</a>
+                            </li>
+                            <li class="active">
+                                <a href="./">Developer Guide</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav navbar-right">
+                        <li>
+                            <a href="#" data-toggle="modal" data-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li >
+                                <a rel="next" href="../user_guide/">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="disabled">
+                                <a rel="prev" >
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
 
         <div class="container">
                 <div class="col-md-3"><div class="bs-sidebar hidden-print affix well" role="complementary">
     <ul class="nav bs-sidenav">
         <li class="main active"><a href="#developer-guide-for-er-visualizer">Developer Guide for ER | Visualizer</a></li>
             <li><a href="#setup">Setup</a></li>
+            <li><a href="#system-requirements-for-windows">System Requirements for Windows</a></li>
             <li><a href="#layout">Layout</a></li>
             <li><a href="#csv">CSV</a></li>
             <li><a href="#end-to-end-flow-of-data">End-to-End flow of data</a></li>
-        <li class="main "><a href="#how-tos">How to’s</a></li>
-            <li><a href="#backend">Backend</a></li>
-            <li><a href="#frontend">Frontend</a></li>
-            <li><a href="#devops">Devops</a></li>
+            <li><a href="#how-tos">How to’s</a></li>
             <li><a href="#faq">FAQ</a></li>
     </ul>
 </div></div>
@@ -49,6 +94,23 @@
 <p><!-- Use this for spacing -->
 <br> </p>
 <h2 id="setup">Setup</h2>
+<h2 id="system-requirements-for-windows">System Requirements for Windows</h2>
+<ul>
+<li>Windows 10 64-bit: Pro, Enterprise, or Education (Build 15063 or later)</li>
+<li>Hyper-V and Containers Windows features must be enabled</li>
+<li>
+<p>This can be done by running the docker application after installing. The user will be prompted and required to restart the computer in order to finish the required setup.</p>
+</li>
+<li>
+<p>The following hardware prerequisites are required to successfully run Client Hyper-V on Windows 10:</p>
+</li>
+<li>
+<p>64 bit processor with <a href="https://en.wikipedia.org/wiki/Second_Level_Address_Translation">Second Level Address Translation (SLAT)</a></p>
+</li>
+<li>4GB system RAM</li>
+<li>BIOS-level hardware virtualization support must be enabled in the BIOS settings (see image).</li>
+</ul>
+<p><img alt="virtualization example" src="../virtualization-enabled.png" /></p>
 <h3 id="installing-and-running-docker-desktop-on-windows">Installing and running Docker Desktop on Windows</h3>
 <ul>
 <li>
@@ -113,8 +175,8 @@
 </li>
 </ul>
 <h3 id="instructions">Instructions</h3>
-<h3 id="setup-download-the-docker-installer-here-and-follow-the-docker-setup-instructions-above-the-website-directs-you-to-the-correct-version-base-on-your-os">Setup: Download the docker installer <a href="https://www.docker.com/products/docker-desktop">here</a> and follow the docker setup instructions above. The website directs you to the correct version base on your OS</h3>
-<p>Then, start the application by double clicking the docker icon in your Applications folder.</p>
+<p>Setup: Download the docker installer <a href="https://www.docker.com/products/docker-desktop">here</a> and follow the docker setup instructions above. The website directs you to the correct version base on your OS
+Then, start the application by double clicking the docker icon in your Applications folder.</p>
 <h3 id="running-the-application">Running the Application:</h3>
 <p>Run <code>docker-compose down</code> - in case you already have docker and have something running on the same port
 Then run <code>./run_dev.sh build</code> - to build the image/run the application
@@ -189,14 +251,14 @@ User Guide/
 <h3 id="runpy">run.py</h3>
 <ol>
 <li>The entry point starts at the main() function which is called from the REST API /start. The main function then initializes all the required global variables. Then loads the input canvas initializes a thread to start the simulation (SimulationWorker class) and another to start the websocket (by initializing WebsocketServer from connect.py).</li>
-<li>The SimulationWorker iterates through the input canvas to instantiate all the nodes on the canvas with their paramaters and stores all nodes in a dictionary for future use.</li>
+<li>The SimulationWorker iterates through the input canvas to instantiate all the nodes on the canvas with their parameters and stores all nodes in a dictionary for future use.</li>
 <li>A node may contain node or resource rules which are also initialized at this point.</li>
 <li>Once the canvas is loaded, the simulation reads the input csv file and adds patients into a preemptive node (patient loader), which only serves the purpose of adding patients into the starting point of the workflow (the reception queue
 at the right time (as dictated in the csv input).</li>
 <li>Changes to the simulation (such as patients getting treated by a resource) are represented by Event objects. Event objects have a time attribute which dictate
 when they occur, and are stored in an event heap. </li>
-<li>Events are handled one at a time, and a global time variable will be updated to the time of the event popped from the event heap.</li>
-<li>After an event is handled, the patient from the event is placed into the next queues and the Statistics object is updated. The event is then recorded in a list that will be sent to the frontend.</li>
+<li>Events are handled one at a time in process_heap(), and a global time variable will be updated to the time of the event popped from the event heap.</li>
+<li>After an event is handled, the Statistics object is updated.</li>
 <li>When communicating with the frontend, there will be a list of all the processed events. Instead of sending the entire list at once, only a user-specified time interval of events will be 
 sent. The user can also specify how often the backend sends changes to the frontend. Since communication is independent of the simulation, changing these parameters will not affect the 
 simulation in the backend.</li>
@@ -211,7 +273,7 @@ of time in a chronological fashion. </li>
 <h3 id="websocket">Websocket</h3>
 <ul>
 <li>The WebsocketServer class is located at connect.py and sends events to the frontend.</li>
-<li>WebsockerServer has the following attributes:</li>
+<li>WebsockerServer has the following attributes:<ul>
 <li>host: The host name the server is being served on (in our use case its localhost)</li>
 <li>port: The port to send events on.</li>
 <li>producerFunc: The function to generate events to send to the frontend (send_e from run.py).</li>
@@ -220,7 +282,10 @@ of time in a chronological fashion. </li>
 <li>process: The function to process events in the event heap (process_heap)</li>
 <li>stats: The function to get simulation statistics.</li>
 <li>sent_stats: Checks whether stats have been sent.</li>
-<li>packet_rate: The frequency to send events.</li>
+<li>packet_rate: The frequency to send events.
+<p>&nbsp;</p></li>
+</ul>
+</li>
 <li>The start method is called by run.py which starts the websocket thread that runs until the simulation ends.</li>
 <li>__producer_handler is then constantly called which is in charge of running the process_heap method from run.py. This allows the simulation to continue running by continuously processing generated events.</li>
 <li>The rate in which __producer_handler is called is changed by the input packet rate, passed in from the frontend. Thus, this then allows the rate of the simulation to be changed.</li>
@@ -247,25 +312,27 @@ of time in a chronological fashion. </li>
 <li>node_rules: all of the rules for a specific node.</li>
 <li><strong>Important Methods</strong>:</li>
 <li>Technically, nodes are the ones that run the simulation. They move the patients from one to another, ass the patients into the right resource, into the right queues.</li>
-<li>handle_finished_patient(resource_id)<ul>
+<li><code>handle_finished_patient(resource_id)</code>:<ul>
 <li>Called from run.py whenever an event is popped off the heap, which 
 signifies that it finished. At that point, handle_finished_patient() is called which is responsible for 2 things: insert patients into the next nodes
 that the patient needs to go to, fill the resource that the patient just finished with an appropriate patient from the queue of the node.</li>
 <li>Because the patient is still in some queues, the node attempts to insert him into resources for the nodes where the patient is still queued(patient is still in queue to get a CT-scan so handle_finished_patient() will check to see if any CT scans have been freed), as well as into the outgoing nodes from this current node(i.e this node is triage and has an outgoint edge: Triage-&gt;Doctor).</li>
+<li>An event is created and sent to GlobalEvents, which is read by run.py to send to the frontend. The event will be a patient leaving a resource.</li>
 </ul>
 </li>
-<li>put_patient_in_node(patient):<ul>
+<li><code>put_patient_in_node(patient)</code>:<ul>
 <li>Called whenever a patient is inserted into a node X.</li>
 <li>First check if patient passes all of the rules which make him eligible to be inside of node X(e.g: have acuity &gt; 5, etc).</li>
 <li>If passes all rules, then try to insert him into a resource. If that fails,
 place him inside the queue.</li>
 </ul>
 </li>
-<li>put_inside_queue(patient):<ul>
-<li>place patient inside of ahe queue, and put that into patient's current record</li>
+<li><code>put_inside_queue(patient)</code>:<ul>
+<li>place patient inside of ahe queue, and put that into patient's current record.</li>
+<li>An event is created and sent to GlobalEvents, which is read by run.py to send to the frontend. The event will be a patient joining a queue.</li>
 </ul>
 </li>
-<li>fill_spot(patient):<ul>
+<li><code>fill_spot(patient)</code>:<ul>
 <li>Patient is passed and attempts to enter any available resources. If either
 the patient becomes unavailable, or all resources are busy, fill_spot returns False.</li>
 <li>If The patient is available, and a resource is free, and patient passes the test for it, <code>insert_patient_to_resource_and_heap</code> gets called.</li>
@@ -274,13 +341,13 @@ the patient becomes unavailable, or all resources are busy, fill_spot returns Fa
 <li><code>insert_patient_to_resource_and_heap(patient, resource)</code>:<ul>
 <li>Patient is inserted into the resource,his patient_record gets updated, and he is set as unavailable.</li>
 <li><strong>An event is created and inserted onto the heap with the finish time of when the patient will finish the given resource.</strong> So whenever a patient is inserted inside a resource, the event gets registered on the heap.</li>
+<li>An event is created and sent to GlobalEvents, which is read by run.py to send to the frontend. The event will be a patient joining a resource.</li>
 </ul>
 </li>
 <li><code>fill_spot_for_resource</code>:<ul>
 <li>Called when a patient finishes a resource, so the resource becomes available and can take another patient. Resources will attempt to take another patient from the queue of the node. If a patient is available and passes its rules, he is inserted into the resource by again calling <code>insert_patient_to_resource_and_heap(patient, resource)</code>. He is removed from the queue, and his patient record gets updated.</li>
 </ul>
 </li>
-<li></li>
 </ul>
 <h4 id="resource">Resource</h4>
 <ul>
@@ -354,7 +421,32 @@ self.resource_end_time = end_time</code></li>
 <li>Important Methods:</li>
 <li>put()</li>
 <li>get()</li>
-<li>remove()</li>
+<li>
+<p>remove()</p>
+</li>
+<li>
+<p>The Heap class has a few additional attributes:</p>
+</li>
+</ul>
+<pre><code class="python">    def __init__(self, priority_type, priority_function, l=[]):
+        # convert input list into heap
+        l = l[:]
+        heapq.heapify(l)
+        # assign q into heap
+        self.q = l
+        # assign priority type
+        self.p_type = priority_type
+        # assign priority function
+        self.p_func = priority_function
+        # if priority is custom then parse the input code
+        if self.p_type == &quot;custom&quot;:
+            self._parse_p_func()
+</code></pre>
+
+<ul>
+<li>The heap gets the priority type and function from the frontend. If the type is acuity or arrival time then the min heap uses the respective values whenever a patient is added in to sort it.</li>
+<li>A patient is added as a tuple into the heap in the following format: (priority value, patient element). Python's heapq library automatically sorts the elements by the first index of a tuple.</li>
+<li>Users also have the option to define their own function to generate a priority value per patient. So when the type is custom, a priority value is calculated using the input code from the frontend.</li>
 </ul>
 <h4 id="events">Events</h4>
 <ul>
@@ -399,7 +491,62 @@ patient passes all of the rules for it. Used inside a Node to check if a patient
 and to also check if a patient passes all of the rules for a resource.</li>
 <li>If you want to create a rule, define it in the rules directory in modules, and inside rule_creator_factory.py</li>
 </ul>
-<h1 id="how-tos">How to’s</h1>
+<h4 id="statistics">Statistics</h4>
+<ul>
+<li>The Statistic class handles recording information throughout the simulation to generate statistics at the end.</li>
+<li>Attributes:</li>
+</ul>
+<pre><code class="python"># Patient stats
+        # structure: {'Patient_1': {'reception': 1 ...} ...}
+        self.p_process_times = {}
+        # structure: {'Patient_1': {'reception': 1 ...} ...}
+        self.p_wait_times = {}
+        # Doctor stats
+        # structure: {'Doctor_1': 1, ...}
+        self.d_seen = {}
+        # structure: {'Doctor_1': {'Patient_1': [1], ...} ...}
+        self.d_length = {}
+        # Hospital stats
+        self.sum_ratio_wait = 0.0
+        self.sum_ratio_journey = 0.0
+        self.start_time = float(&quot;INF&quot;)
+        self.end_time = float(&quot;-INF&quot;`)
+</code></pre>
+
+<ul>
+<li>Functions add_process_time, add_wait_time, increment_doc_seen, add_doc_patient_time is used to throughout the simulation to record information. The functions are all called at process_heap() in run.py.</li>
+<li>The function calculate_stats is used to aggregate all the statistics at the end.</li>
+</ul>
+<h4 id="rules_1">Rules</h4>
+<h4 id="frontend-code-flow">Frontend code flow</h4>
+<ul>
+<li>Graph rendering<ul>
+<li>The global redux store contains a property in its' state called <code>nodes</code>. Before the nodes
+are sent as props to <code>Graph.jsx</code> to be rendered, the <code>update_graph()</code> method in <code>Main.js</code> transforms
+them into two objects that <code>Graph.jsx</code> requires to render a graph: a node object with the data for each node and a links object with the data
+for links between nodes. </li>
+<li>Once the nodes and links are given as props to<code>Graph.jsx</code> in <code>Main.js</code>. <code>Graph.jsx</code> will take in the node props and link props
+and give them to <code>renderGraph()</code> in <code>graph.renderer.js</code>. The <code>renderGraph()</code> method then 
+further makes sub calls to <code>_renderNodes()</code> and <code>_renderLinks()</code> in <code>graph.renderer.js</code>. <ul>
+<li><code>_renderNodes()</code> takes in the nodes passed in as props to <code>Graph.jsx</code> and creates an array
+of <code>Node.jsx</code> objects each with their own position, and information to be displayed on the canvas.</li>
+<li><code>_renderLinks</code> takes in the links passed in as props to <code>Graph.jsx</code> and creates an array
+of <code>Links.jsx</code> objects each witht their own start, end positions and styles that are displayed on the 
+canvas.</li>
+</ul>
+</li>
+<li><code>renderGraph()</code> takes the list of <code>Node.jsx</code> objects and <code>Links.jsx</code> objects and returns them 
+to be rendered by react.</li>
+<li>If you want to change the style of a node, or what is displayed, go to <code>Node.jsx</code>. The information
+for a node that was in the <code>nodes</code> array in the global redux state can be accessed through <code>this.props</code> in
+<code>Node.jsx</code>. </li>
+<li>If you want to change the style of a link, go to <code>Link.jsx</code>.</li>
+<li>If you want to change the start and end positions for a link, go to: <code>buildLinkPathDefinition()</code> in
+<code>link.helper.js</code>. </li>
+</ul>
+</li>
+</ul>
+<h2 id="how-tos">How to’s</h2>
 <h3 id="backend">Backend</h3>
 <ul>
 <li>Add a new field to csv and have it used by priority queue<ul>
@@ -426,30 +573,22 @@ using the new RuleCreator class.</li>
 </ul>
 <h3 id="frontend">Frontend</h3>
 <ul>
-<li>
-<p>Add a button </p>
-<ul>
-<li>A: In  <code>Navbar.js</code>  define a button using standard convention in the render method, you can create styling for it in <code>Navbar.css`` . 
-To update the state of the application you have to create your own action in redux as well a method in</code>reducers.js``` to execute your update.</li>
+<li>Add a button <ul>
+<li>A: In  <code>Navbar.js</code>  define a button using standard convention in the render method, you can create styling for it in <code>Navbar.css</code> . 
+To update the state of the application you have to create your own action in redux as well a method in <code>reducers.js</code> to execute your update.</li>
 </ul>
 </li>
-<li>
-<p>Change the graph</p>
-<ul>
+<li>Change the graph<ul>
 <li>In the folder react-d3-graph you have access to the node structure and change the rendering and layout/styling of nodes.</li>
 <li>In <code>Main.js</code> there is a graph config object and also a function to map redux's graph model to react-d3-graph's graph model.</li>
 <li>For more detailed information on the original package, visit https://goodguydaniel.com/react-d3-graph/docs/index.html </li>
 </ul>
 </li>
-<li>
-<p>Change styling of components </p>
-<ul>
+<li>Change styling of components <ul>
 <li>Every react component has its own css file. To change the graph, see the previous subsection.</li>
 </ul>
 </li>
-<li>
-<p>Change styling for core components (not sure what to call it )</p>
-</li>
+<li>Change styling for core components (not sure what to call it )</li>
 </ul>
 <h3 id="devops">Devops</h3>
 <ul>
@@ -465,12 +604,8 @@ To update the state of the application you have to create your own action in red
 <li>A: Simply add the package you want to the requirements.txt file in the backend folder, and then run either <code>./run_dev.sh</code> or <code>./run_prod.sh</code> depending on your preference to rebuild with the new requirement</li>
 </ul>
 </li>
-<li>Change hosting    <ul>
-<li>A: </li>
-</ul>
-</li>
 <li>Script Usage 
-    A: </li>
+    A: To run in development, run <code>./run_dev.sh</code>. To run in production, run <code>./run_prod.sh</code>. You can add the build command to either script (i.e <code>./run_dev.sh build</code>) to force docker to rebuild the image as caching is an issue sometimes. Both scripts then transfer all variables in .env to the frontend and backend folders. The frontend variables can't be directly copied as React is only able to automatically read environment variables beginning with REACT_APP_. Thus, all variables have REACT_APP_ appended as a prefix. The script then stops existing containers and finally starts new ones (it may rebuild the image if you add the build command).</li>
 </ul>
 <h2 id="faq">FAQ</h2>
 <ul>
@@ -487,21 +622,21 @@ Then run <code>./run_dev.sh build</code></li>
 <li>A: Yes.... </li>
 </ul>
 </li>
-<li>
-<p>Q: Why does take so long to run </p>
-<ul>
+<li>Q: Why does take so long to run <ul>
 <li>A: The docker image is building both the frontend and backend 
-requirements hence it had to install several packages hence it takes a larger amount of time. If you already built the image ie ran <code>./run_dev.sh` build</code>then run  <code>./run_dev.sh`</code></li>
+requirements hence it had to install several packages hence it takes a larger amount of time. If you already built the image ie ran <code>./run_dev.sh` build</code>then run  <code>./run_dev.sh`</code> </li>
 </ul>
 </li>
-<li>
-<p>Q: Why must there be at least 1 node at all times?</p>
-<ul>
+<li>Q: Why must there be at least 1 node at all times?<ul>
 <li>A: This is a limitation of react-d3-graph.</li>
 </ul>
 </li>
 <li>Q: Should I use the index or the id to identify a node?<ul>
 <li>A: Use the id, indices are subject to change on deleting/adding nodes.</li>
+</ul>
+</li>
+<li>Q: Why can't I access the variable I added to the .env file on the frontend?<ul>
+<li>A: Make sure you're calling it with REACT_APP_ appended as a prefix. So if you called it <code>test_var</code>, make sure to call <code>REACT_APP_test_var</code>.</li>
 </ul>
 </li>
 </ul></div>
@@ -512,11 +647,11 @@ requirements hence it had to install several packages hence it takes a larger am
             <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
         </footer>
         <script>
-            var base_url = ".",
+            var base_url = "..",
                 shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
         </script>
-        <script src="js/base.js" defer></script>
-        <script src="search/main.js" defer></script>
+        <script src="../js/base.js" defer></script>
+        <script src="../search/main.js" defer></script>
 
         <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="Search Modal" aria-hidden="true">
     <div class="modal-dialog">
@@ -584,8 +719,3 @@ requirements hence it had to install several packages hence it takes a larger am
 
     </body>
 </html>
-
-<!--
-MkDocs version : 1.0.4
-Build Date UTC : 2019-12-01 17:15:33
--->
