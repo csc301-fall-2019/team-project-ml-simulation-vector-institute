@@ -21,6 +21,9 @@ class Queue extends React.Component{
         list_patients.sort((patient1, patient2) =>
         patient1.accuity - patient2.accuity);
     }
+    const Patients = list_patients.map(patient =>
+      <PatientBox patient={patient} />
+    );
 
      const Cell = ({ columnIndex, rowIndex, style }) => (
       <div style={style}>
@@ -35,16 +38,7 @@ class Queue extends React.Component{
         <div className="QueueContainer" style={{height: this.props.height || 150 }}>
             <div className="counter">{list_patients.length}</div>
             <div className="Queue">
-                <Grid
-                columnCount={5}
-                columnWidth={30}
-                height={this.props.height - 23 || 127}
-                rowCount={row_count}
-                rowHeight={30}
-                width={200}
-              >
-                {Cell}
-              </Grid>
+                {Patients}
             </div>
         </div>
     )
