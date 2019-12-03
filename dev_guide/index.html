@@ -47,7 +47,7 @@
                         <!-- Main navigation -->
                         <ul class="nav navbar-nav">
                             <li >
-                                <a href="../user_guide/">User Guide</a>
+                                <a href="..">User Guide</a>
                             </li>
                             <li class="active">
                                 <a href="./">Developer Guide</a>
@@ -61,7 +61,7 @@
                             </a>
                         </li>
                             <li >
-                                <a rel="next" href="../user_guide/">
+                                <a rel="next" href="..">
                                     <i class="fa fa-arrow-left"></i> Previous
                                 </a>
                             </li>
@@ -86,6 +86,7 @@
             <li><a href="#end-to-end-flow-of-data">End-to-End flow of data</a></li>
             <li><a href="#how-tos">How to’s</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="#known-issues">Known Issues</a></li>
     </ul>
 </div></div>
                 <div class="col-md-9" role="main">
@@ -637,7 +638,11 @@ requirements hence it had to install several packages hence it takes a larger am
 <li>A: Make sure you're calling it with REACT_APP_ appended as a prefix. So if you called it <code>test_var</code>, make sure to call <code>REACT_APP_test_var</code>.</li>
 </ul>
 </li>
-</ul></div>
+</ul>
+<h2 id="known-issues">Known Issues</h2>
+<ol>
+<li>Scalability issues: After maybe 10k patients, a "RuntimeError: deque mutated during iteration" Error might occur. Sometimes just refreshing the simulation will work.</li>
+</ol></div>
         </div>
 
         <footer class="col-md-12">
