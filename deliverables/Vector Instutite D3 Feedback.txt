@@ -1,0 +1,31 @@
+Vector Institute 
+
+FINAL.md
+
+Changes: 100
+- That's great to hear that you didn't make any significant changes, great work!
+- Great to see highlights for this deliverable even though it was not required!
+
+Handoff Plan: 85
+- Very detailed
+
+README.md
+- Very well organized!
+
+Description: 85
+- Very detailed!
+
+Key Features: 75
+- Great that you have screenshots, wish there was a bit more explanation of your features though
+
+Instructions: 85
+- Very thorough
+
+Dev. Requirements: 100
+- Very thorough and detailed!
+
+Licensing: 85
+- Meets expectations
+
+Product: 85
+- The application looks great! Looks like you have managed to achieve exactly what your partner was looking for

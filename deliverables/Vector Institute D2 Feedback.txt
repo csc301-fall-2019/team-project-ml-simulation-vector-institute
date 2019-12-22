@@ -1,0 +1,84 @@
+Vector Institute (ML Simulation) - Team 22
+
+PLAN.MD - Overall Grade - 2
+
+Roles & Responsibilities: 3
+- Meets expectations
+
+Communication: 2
+- Your process of communicating with the partner could be more detailed (i.e. who is responsible for reaching out, providing updates, setting up meetings)
+
+Meetings: 2
+- Is there a moderator for your meetings? 
+
+Conflict Resolution: 3
+- Meets expectations
+
+Events: 3
+- Meets expectations
+
+Partner Meetings: 3
+- meets expectations
+
+Deployment and Github: 2
+- Is there a more specific naming convention for your branches? 
+- Lots of typos and missing a lot of periods 
+- You should still have described the process of creating a docker image in more detail - even if the partner does not want a deployed app
+
+Product
+
+Goals & Tasks: 3
+- Is this organised from most to least important?
+- Meets expectations
+
+Artifacts: 3
+- Very detailed!
+
+Highlights
+- You don't need meeting highlights here - this should go in your review documents
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+REVIEW.MD - Overall Grade - 
+
+Process - Reflection
+
+Good Decisions: 3
+- meets expectations, thorough
+
+Bad Decisions: 3
+- You mentioned that you did have brain storming sessions before coding, I assume that you did not discuss software architecture then?
+
+Planned Changes: 3
+- meets expectations
+
+Product
+
+Goals Met: 3
+- Meets expectations
+
+Goals Not Met: 3
+- meets expectations
+
+Demo: 4
+- Very thorough!
+
+Highlights: 3
+- Meets expectations
+
+-----------------------------------------------------------------------------
+README.md
+
+Description: 3
+- Very clear and detailed
+
+Key Features: 3
+- meets expectations
+
+Instructions: 4
+- Very clear
+
+Deployed App: 3
+- meets expectations
+
+
